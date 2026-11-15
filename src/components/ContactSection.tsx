@@ -1,7 +1,17 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Mail, Phone, MapPin, MessageCircle, Send, CheckCircle2, Sparkles, ArrowUpRight } from 'lucide-react';
+import {
+  Mail,
+  MapPin,
+  MessageCircle,
+  Send,
+  CheckCircle2,
+  ArrowUpRight,
+  Instagram,
+  Globe,
+} from 'lucide-react';
 import { personalBio } from '../data';
+import { smoothScrollTo } from '../utils/lenis';
 
 export const ContactSection: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -17,136 +27,143 @@ export const ContactSection: React.FC = () => {
     e.preventDefault();
     if (!formData.name || !formData.email) return;
 
-    // Send direct WhatsApp query or toast
     const whatsappText = `Hi Basith! My name is ${formData.name} (${formData.email}${formData.phone ? `, Phone: ${formData.phone}` : ''}). Subject: ${formData.subject || 'Project Inquiry'}. Details: ${formData.details}`;
     window.open(`https://wa.me/919496660968?text=${encodeURIComponent(whatsappText)}`, '_blank');
-    
+
     setSubmitted(true);
   };
 
   return (
-    <section id="contact" className="relative z-10 w-full py-14 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-hidden bg-transparent">
-      {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start [perspective:1000px]">
-        {/* Left Column: Direct Contact Info (Slide In Left) */}
-        <motion.div
-          initial={{ opacity: 0, x: -60, rotateY: -12, scale: 0.92, filter: 'blur(8px)' }}
-          whileInView={{ opacity: 1, x: 0, rotateY: 0, scale: 1, filter: 'blur(0px)' }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 space-y-6"
+    <section
+      id="contact"
+      className="relative z-10 w-full pt-16 lg:pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-hidden"
+    >
+      {/* Subtle Ambient Gold-Lime Glow */}
+      <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-gradient-to-tr from-[#F0DB73]/10 via-[#87D67C]/8 to-transparent blur-[140px] rounded-full pointer-events-none -z-10" />
+
+      {/* Reference-style Bold Display CTA Banner */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="mb-14 space-y-6 max-w-3xl"
+      >
+        <h2
+          className="font-heading font-bold text-3xl sm:text-5xl lg:text-[54px] text-[#F5F5F3] tracking-tight leading-[1.1]"
+          style={{ textWrap: 'balance' }}
         >
-          <div>
-            <div className="flex items-center space-x-2 text-[#8B5CF6] text-xs font-semibold tracking-widest uppercase mb-2">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Initiate Collaboration</span>
-            </div>
-            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#E5E2E1] tracking-tight leading-tight">
-              Let's Build Something <span className="text-[#8B5CF6]">Unforgettable</span>
-            </h2>
-            <p className="text-[#CBC3D7] text-xs sm:text-sm leading-relaxed mt-3">
-              Have a vision, event, or song release in mind? Reach out directly via WhatsApp, email, or fill out the quick project brief form.
-            </p>
-          </div>
+          Let&apos;s Build Something <br className="hidden sm:inline" />
+          Unforgettable Together.
+        </h2>
 
-          {/* Contact Cards */}
-          <div className="space-y-4">
-            {/* WhatsApp Direct */}
-            <motion.a
-              whileHover={{ scale: 1.02, x: 5 }}
-              whileTap={{ scale: 0.98 }}
-              href={personalBio.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-panel p-5 rounded-2xl border border-[#2a2d37] hover:border-[#25D366] transition-all flex items-center justify-between group cursor-pointer shadow-lg"
-            >
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-[#25D366]/20 text-[#25D366] flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <MessageCircle className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-[10px] uppercase font-bold text-[#25D366] tracking-wider">Fastest Response</div>
-                  <div className="text-[#E5E2E1] font-extrabold text-base">WhatsApp Chat</div>
-                  <div className="text-[#958EA0] text-xs">{personalBio.phone}</div>
-                </div>
-              </div>
-              <ArrowUpRight className="w-5 h-5 text-[#25D366] group-hover:translate-x-1 transition-transform" />
-            </motion.a>
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href={personalBio.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-gradient-pill px-7 py-3 text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <span>Start Project</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
 
-            {/* Email */}
-            <motion.a
-              whileHover={{ scale: 1.02, x: 5 }}
-              whileTap={{ scale: 0.98 }}
-              href={`mailto:${personalBio.email}`}
-              className="glass-panel p-5 rounded-2xl border border-[#2a2d37] hover:border-[#8B5CF6] transition-all flex items-center justify-between group cursor-pointer shadow-lg"
-            >
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-[#8B5CF6]/15 text-[#8B5CF6] flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <Mail className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-[10px] uppercase font-bold text-[#958EA0] tracking-wider">Direct Email</div>
-                  <div className="text-[#E5E2E1] font-extrabold text-base">{personalBio.email}</div>
-                  <div className="text-[#958EA0] text-xs">Official Inquiries & Assets</div>
-                </div>
-              </div>
-              <ArrowUpRight className="w-5 h-5 text-[#8B5CF6] group-hover:translate-x-1 transition-transform" />
-            </motion.a>
+          <a
+            href={`mailto:${personalBio.email}`}
+            className="btn-outline-pill px-6 py-3 text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Mail className="w-4 h-4 text-[#C6DF6F]" />
+            <span>{personalBio.email}</span>
+          </a>
+        </div>
+      </motion.div>
 
-            {/* Location */}
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              className="glass-panel p-5 rounded-2xl border border-[#2a2d37] flex items-center space-x-4"
-            >
-              <div className="w-12 h-12 rounded-xl bg-transparent border border-[#2a2d37] text-[#E5E2E1] flex items-center justify-center">
-                <MapPin className="w-6 h-6 text-[#8B5CF6]" />
+      {/* Main Grid: Direct Channels + Interactive Project Brief Form */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-20">
+        {/* Left Column: Direct Contact Info */}
+        <div className="lg:col-span-5 space-y-4">
+          <a
+            href={personalBio.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-panel glass-panel-hover p-5 rounded-[22px] flex items-center justify-between group cursor-pointer"
+          >
+            <div className="flex items-center space-x-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#87D67C]/15 text-[#87D67C] flex items-center justify-center">
+                <MessageCircle className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-[10px] uppercase font-bold text-[#958EA0] tracking-wider">Base Location</div>
-                <div className="text-[#E5E2E1] font-extrabold text-base">{personalBio.location}</div>
-                <div className="text-[#958EA0] text-xs">Serving Global Clients Remotely</div>
+                <div className="text-[11px] font-medium text-[#87D67C]">Fastest Response</div>
+                <div className="text-[#F5F5F3] font-bold text-base">WhatsApp Chat</div>
+                <div className="text-[#8E8E88] text-xs">{personalBio.phone}</div>
               </div>
-            </motion.div>
-          </div>
-        </motion.div>
+            </div>
+            <ArrowUpRight className="w-5 h-5 text-[#87D67C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
 
-        {/* Right Column: Interactive Brief Form (Slide In Right) */}
-        <motion.div
-          initial={{ opacity: 0, x: 60, rotateY: 12, scale: 0.92, filter: 'blur(8px)' }}
-          whileInView={{ opacity: 1, x: 0, rotateY: 0, scale: 1, filter: 'blur(0px)' }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.12 }}
-          className="lg:col-span-7 glass-panel p-8 sm:p-10 rounded-3xl border border-[#2a2d37] relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
-        >
-          <h3 className="font-heading font-extrabold text-[#E5E2E1] text-2xl mb-6">
+          <a
+            href={`mailto:${personalBio.email}`}
+            className="glass-panel glass-panel-hover p-5 rounded-[22px] flex items-center justify-between group cursor-pointer"
+          >
+            <div className="flex items-center space-x-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#F0DB73]/15 text-[#F0DB73] flex items-center justify-center">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-[11px] font-medium text-[#8E8E88]">Direct Email</div>
+                <div className="text-[#F5F5F3] font-bold text-base">{personalBio.email}</div>
+                <div className="text-[#8E8E88] text-xs">Official Inquiries &amp; Assets</div>
+              </div>
+            </div>
+            <ArrowUpRight className="w-5 h-5 text-[#F0DB73] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
+
+          <div className="glass-panel p-5 rounded-[22px] flex items-center space-x-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#252623] border border-white/[0.08] text-[#C6DF6F] flex items-center justify-center">
+              <MapPin className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-[11px] font-medium text-[#8E8E88]">Base Location</div>
+              <div className="text-[#F5F5F3] font-bold text-base">{personalBio.location}</div>
+              <div className="text-[#8E8E88] text-xs">Serving Global Clients Remotely</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Quick Project Brief Form */}
+        <div className="lg:col-span-7 glass-panel p-6 sm:p-9 rounded-[24px]">
+          <h3 className="font-heading font-bold text-[#F5F5F3] text-2xl mb-6">
             Quick Project Brief
           </h3>
 
           {submitted ? (
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               className="py-12 text-center space-y-4"
             >
-              <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-full bg-[#87D67C]/20 text-[#87D67C] border border-[#87D67C]/40 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h4 className="font-heading font-bold text-2xl text-[#E5E2E1]">Brief Redirected to WhatsApp!</h4>
-              <p className="text-[#CBC3D7] text-sm max-w-md mx-auto">
-                Thank you! Your project brief details have been prepared and sent to Basith's WhatsApp line. We will get back to you shortly.
+              <h4 className="font-heading font-bold text-2xl text-[#F5F5F3]">
+                Brief Redirected to WhatsApp!
+              </h4>
+              <p className="text-[#9C9C97] text-sm max-w-md mx-auto">
+                Thank you! Your project brief details have been prepared for Basith&apos;s WhatsApp line. We will get back to you shortly.
               </p>
               <button
+                type="button"
                 onClick={() => setSubmitted(false)}
-                className="mt-4 px-6 py-2.5 rounded-full bg-transparent border border-[#2e313d] text-white text-xs font-bold uppercase cursor-pointer hover:bg-[#252731] transition-colors"
+                className="btn-outline-pill mt-4 px-6 py-2.5 text-xs font-medium cursor-pointer"
               >
                 Send Another Message
               </button>
             </motion.div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs uppercase font-bold text-[#958EA0] mb-2">
+                  <label className="block text-xs font-medium text-[#9C9C97] mb-2">
                     Your Name *
                   </label>
                   <input
@@ -155,11 +172,11 @@ export const ContactSection: React.FC = () => {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Abdul Basith MM"
-                    className="w-full px-4 py-3 rounded-xl bg-[#15161b] border border-[#2e313d] text-[#E5E2E1] text-sm focus:border-[#8B5CF6] focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-[#151514] border border-white/10 text-[#F5F5F3] placeholder-[#6B6B66] text-sm focus:border-[#C6DF6F] focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase font-bold text-[#958EA0] mb-2">
+                  <label className="block text-xs font-medium text-[#9C9C97] mb-2">
                     Email Address *
                   </label>
                   <input
@@ -168,14 +185,14 @@ export const ContactSection: React.FC = () => {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="e.g. basithmm08@gmail.com"
-                    className="w-full px-4 py-3 rounded-xl bg-[#15161b] border border-[#2e313d] text-[#E5E2E1] text-sm focus:border-[#8B5CF6] focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-[#151514] border border-white/10 text-[#F5F5F3] placeholder-[#6B6B66] text-sm focus:border-[#C6DF6F] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs uppercase font-bold text-[#958EA0] mb-2">
+                  <label className="block text-xs font-medium text-[#9C9C97] mb-2">
                     Subject *
                   </label>
                   <input
@@ -184,11 +201,11 @@ export const ContactSection: React.FC = () => {
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     placeholder="e.g. Motion Graphics & Video Editing"
-                    className="w-full px-4 py-3 rounded-xl bg-[#15161b] border border-[#2e313d] text-[#E5E2E1] text-sm focus:border-[#8B5CF6] focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-[#151514] border border-white/10 text-[#F5F5F3] placeholder-[#6B6B66] text-sm focus:border-[#C6DF6F] focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase font-bold text-[#958EA0] mb-2">
+                  <label className="block text-xs font-medium text-[#9C9C97] mb-2">
                     Phone Number
                   </label>
                   <input
@@ -196,37 +213,201 @@ export const ContactSection: React.FC = () => {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="e.g. +91 94966 60968"
-                    className="w-full px-4 py-3 rounded-xl bg-[#15161b] border border-[#2e313d] text-[#E5E2E1] text-sm focus:border-[#8B5CF6] focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-[#151514] border border-white/10 text-[#F5F5F3] placeholder-[#6B6B66] text-sm focus:border-[#C6DF6F] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs uppercase font-bold text-[#958EA0] mb-2">
+                <label className="block text-xs font-medium text-[#9C9C97] mb-2">
                   Project Details / Overview
                 </label>
                 <textarea
                   rows={4}
                   value={formData.details}
                   onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-                  placeholder="Tell us about your audio track, deadline, key references or ideas..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#15161b] border border-[#2e313d] text-[#E5E2E1] text-sm focus:border-[#8B5CF6] focus:outline-none transition-colors resize-none"
+                  placeholder="Tell us about your creative goals, timeline, key references or ideas..."
+                  className="w-full px-4 py-3 rounded-xl bg-[#151514] border border-white/10 text-[#F5F5F3] placeholder-[#6B6B66] text-sm focus:border-[#C6DF6F] focus:outline-none transition-colors resize-none"
                 />
               </div>
 
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <button
                 type="submit"
-                className="w-full py-4 rounded-full bg-[#8B5CF6] hover:bg-[#7c4dff] text-white font-extrabold text-xs uppercase tracking-wider transition-all duration-300 shadow-[0_0_30px_rgba(139,92,246,0.4)] flex items-center justify-center space-x-2 cursor-pointer"
+                className="btn-gradient-pill w-full py-3.5 text-sm flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Submit Brief via WhatsApp</span>
                 <Send className="w-4 h-4" />
-              </motion.button>
+              </button>
             </form>
           )}
-        </motion.div>
+        </div>
       </div>
+
+      {/* Reference-Style Clean Multi-Column Footer */}
+      <footer className="pt-12 border-t border-white/[0.07]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12">
+          {/* Brand Summary + Social Icons */}
+          <div className="md:col-span-4 space-y-4">
+            <a
+              href="#hero"
+              onClick={(e) => {
+                e.preventDefault();
+                smoothScrollTo(0, { duration: 1.1 });
+              }}
+              className="font-brand text-xl font-bold text-[#F5F5F3] inline-block"
+            >
+              Basith<span className="text-[#C6DF6F]">.</span>
+            </a>
+            <p className="text-xs text-[#8E8E88] leading-relaxed max-w-xs">
+              Motion graphics, graphic design, video storytelling, and modern digital experiences crafted from Kerala, India.
+            </p>
+            <div className="flex items-center gap-3 pt-1">
+              <a
+                href={personalBio.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] flex items-center justify-center transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://www.instagram.com/baz_ith_m2/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] flex items-center justify-center transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={`mailto:${personalBio.email}`}
+                aria-label="Email"
+                className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] flex items-center justify-center transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://basith-design-nu.vercel.app/"
+                aria-label="Graphic Design Portfolio"
+                className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] flex items-center justify-center transition-colors"
+              >
+                <Globe className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* 4 Navigation Columns */}
+          <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8 text-xs">
+            <div className="space-y-3">
+              <div className="font-heading font-bold text-[#F5F5F3] text-sm">Explore</div>
+              <ul className="space-y-2.5 text-[#8E8E88]">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => smoothScrollTo('#about', { offset: -40 })}
+                    className="hover:text-[#F0DB73] transition-colors cursor-pointer"
+                  >
+                    About
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => smoothScrollTo('#services', { offset: -40 })}
+                    className="hover:text-[#F0DB73] transition-colors cursor-pointer"
+                  >
+                    Services
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => smoothScrollTo('#work', { offset: -40 })}
+                    className="hover:text-[#F0DB73] transition-colors cursor-pointer"
+                  >
+                    Featured Works
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => smoothScrollTo('#testimonials', { offset: -40 })}
+                    className="hover:text-[#F0DB73] transition-colors cursor-pointer"
+                  >
+                    Client Stories
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <div className="font-heading font-bold text-[#F5F5F3] text-sm">Services</div>
+              <ul className="space-y-2.5 text-[#8E8E88]">
+                <li>Motion Graphics</li>
+                <li>Video Editing</li>
+                <li>
+                  <a
+                    href="https://basith-design-nu.vercel.app/"
+                    className="hover:text-[#F0DB73] transition-colors"
+                  >
+                    Graphic Design
+                  </a>
+                </li>
+                <li>UI &amp; Web Design</li>
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <div className="font-heading font-bold text-[#F5F5F3] text-sm">Connect</div>
+              <ul className="space-y-2.5 text-[#8E8E88]">
+                <li>
+                  <a
+                    href={personalBio.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#F0DB73] transition-colors"
+                  >
+                    WhatsApp
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/baz_ith_m2/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#F0DB73] transition-colors"
+                  >
+                    Instagram
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${personalBio.email}`}
+                    className="hover:text-[#F0DB73] transition-colors"
+                  >
+                    Email
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <div className="font-heading font-bold text-[#F5F5F3] text-sm">Studio</div>
+              <ul className="space-y-2.5 text-[#8E8E88]">
+                <li>{personalBio.brandName}</li>
+                <li>Malappuram, Kerala</li>
+                <li>{personalBio.phone}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B6B66]">
+          <span>Copyright &copy; {new Date().getFullYear()} {personalBio.brandName}. All rights reserved.</span>
+          <span>Designed &amp; crafted by {personalBio.name}</span>
+        </div>
+      </footer>
     </section>
   );
 };

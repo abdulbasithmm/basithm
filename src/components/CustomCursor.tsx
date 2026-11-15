@@ -83,7 +83,7 @@ export const CustomCursor: React.FC = () => {
           x: clientX + (Math.random() - 0.5) * 10,
           y: clientY + (Math.random() - 0.5) * 10,
           size: Math.random() * 6 + 3,
-          color: Math.random() > 0.3 ? '#8B5CF6' : '#06B6D4',
+          color: Math.random() > 0.3 ? '#C6DF6F' : '#F0DB73',
           angle: Math.random() * Math.PI * 2,
           speed: Math.random() * 1.5 + 0.5,
           alpha: 1,
@@ -160,14 +160,14 @@ export const CustomCursor: React.FC = () => {
             onAnimationComplete={() => {
               setRipples((prev) => prev.filter((r) => r.id !== ripple.id));
             }}
-            className="fixed pointer-events-none z-50 rounded-full border-2 border-[#8B5CF6] hidden lg:block"
+            className="fixed pointer-events-none z-50 rounded-full border-2 border-[#C6DF6F] hidden lg:block"
             style={{
               left: `${ripple.x}px`,
               top: `${ripple.y}px`,
               width: '60px',
               height: '60px',
               transform: 'translate(-50%, -50%)',
-              boxShadow: '0 0 25px rgba(139,92,246,0.6)',
+              boxShadow: '0 0 25px rgba(198,223,111,0.55)',
             }}
           />
         ))}
@@ -209,16 +209,16 @@ export const CustomCursor: React.FC = () => {
               width: isHovered ? 64 : isMouseDown ? 28 : 42,
               height: isHovered ? 64 : isMouseDown ? 28 : 42,
               background: isHovered
-                ? 'radial-gradient(circle, rgba(139,92,246,0.3) 0%, rgba(139,92,246,0.08) 70%, transparent 100%)'
-                : 'radial-gradient(circle, rgba(139,92,246,0.18) 0%, transparent 70%)',
-              border: isHovered ? '1.5px solid rgba(139,92,246,0.85)' : '1px solid rgba(208,188,255,0.3)',
-              boxShadow: isHovered ? '0 0 25px rgba(139,92,246,0.5), inset 0 0 15px rgba(139,92,246,0.3)' : 'none',
+                ? 'radial-gradient(circle, rgba(198,223,111,0.28) 0%, rgba(240,219,115,0.08) 70%, transparent 100%)'
+                : 'radial-gradient(circle, rgba(198,223,111,0.16) 0%, transparent 70%)',
+              border: isHovered ? '1.5px solid rgba(198,223,111,0.85)' : '1px solid rgba(240,219,115,0.3)',
+              boxShadow: isHovered ? '0 0 25px rgba(198,223,111,0.45), inset 0 0 15px rgba(198,223,111,0.25)' : 'none',
               transition: 'width 0.2s, height 0.2s, border 0.2s',
             }}
           />
           {/* Inner Sharp Dot */}
           <motion.div
-            className="fixed pointer-events-none z-50 rounded-full bg-[#8B5CF6] hidden lg:block"
+            className="fixed pointer-events-none z-50 rounded-full bg-[#F0DB73] hidden lg:block"
             style={{
               x: cursorX,
               y: cursorY,
@@ -226,7 +226,7 @@ export const CustomCursor: React.FC = () => {
               translateY: '-50%',
               width: isHovered ? 12 : 8,
               height: isHovered ? 12 : 8,
-              boxShadow: '0 0 12px #8B5CF6, 0 0 25px #8B5CF6',
+              boxShadow: '0 0 12px #F0DB73, 0 0 25px #C6DF6F',
               scale: isMouseDown ? 0.7 : 1,
               transition: 'width 0.2s, height 0.2s',
             }}
@@ -251,7 +251,7 @@ export const CustomCursor: React.FC = () => {
             transition={{ duration: isHovered ? 3 : 8, repeat: Infinity, ease: 'linear' }}
             className={`rounded-full border-dashed transition-all duration-300 ${
               isHovered
-                ? 'w-16 h-16 border-2 border-[#8B5CF6] shadow-[0_0_20px_rgba(139,92,246,0.6)]'
+                ? 'w-16 h-16 border-2 border-[#C6DF6F] shadow-[0_0_20px_rgba(198,223,111,0.5)]'
                 : 'w-10 h-10 border border-white/40'
             }`}
             style={{
@@ -261,9 +261,9 @@ export const CustomCursor: React.FC = () => {
 
           {/* Center Precision Crosshairs */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-3 h-0.5 ${isHovered ? 'bg-[#8B5CF6]' : 'bg-white'}`} />
-            <div className={`h-3 w-0.5 absolute ${isHovered ? 'bg-[#8B5CF6]' : 'bg-white'}`} />
-            <div className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] shadow-[0_0_8px_#8B5CF6]" />
+            <div className={`w-3 h-0.5 ${isHovered ? 'bg-[#C6DF6F]' : 'bg-white'}`} />
+            <div className={`h-3 w-0.5 absolute ${isHovered ? 'bg-[#C6DF6F]' : 'bg-white'}`} />
+            <div className="w-1.5 h-1.5 rounded-full bg-[#F0DB73] shadow-[0_0_8px_#F0DB73]" />
           </div>
 
           {/* Corner Brackets on Hover */}
@@ -271,12 +271,12 @@ export const CustomCursor: React.FC = () => {
             <motion.div
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="absolute -inset-2 border border-[#8B5CF6]/60 rounded-md"
+              className="absolute -inset-2 border border-[#C6DF6F]/60 rounded-md"
             >
-              <span className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-[#8B5CF6]" />
-              <span className="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-[#8B5CF6]" />
-              <span className="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-[#8B5CF6]" />
-              <span className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-[#8B5CF6]" />
+              <span className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-[#C6DF6F]" />
+              <span className="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-[#C6DF6F]" />
+              <span className="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-[#C6DF6F]" />
+              <span className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-[#C6DF6F]" />
             </motion.div>
           )}
         </motion.div>
@@ -294,9 +294,9 @@ export const CustomCursor: React.FC = () => {
               translateY: '-50%',
             }}
           >
-            <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#8B5CF6] to-[#4CD7F6] p-0.5 shadow-[0_0_20px_#8B5CF6] animate-spin">
-              <div className="w-full h-full bg-[#0A0A0A] rounded-full flex items-center justify-center">
-                <Sparkles className="w-3.5 h-3.5 text-[#8B5CF6]" />
+            <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#F0DB73] to-[#87D67C] p-0.5 shadow-[0_0_20px_#C6DF6F] animate-spin">
+              <div className="w-full h-full bg-[#151514] rounded-full flex items-center justify-center">
+                <Sparkles className="w-3.5 h-3.5 text-[#F0DB73]" />
               </div>
             </div>
           </motion.div>
@@ -315,16 +315,16 @@ export const CustomCursor: React.FC = () => {
               translateY: '-50%',
               width: isHovered ? 120 : 70,
               height: isHovered ? 120 : 70,
-              background: 'radial-gradient(circle, rgba(139,92,246,0.3) 0%, rgba(10,10,10,0.8) 80%)',
-              border: '1px solid rgba(139,92,246,0.6)',
-              boxShadow: '0 0 35px rgba(139,92,246,0.4), inset 0 0 20px rgba(139,92,246,0.3)',
+              background: 'radial-gradient(circle, rgba(198,223,111,0.28) 0%, rgba(15,15,14,0.8) 80%)',
+              border: '1px solid rgba(198,223,111,0.55)',
+              boxShadow: '0 0 35px rgba(198,223,111,0.35), inset 0 0 20px rgba(240,219,115,0.25)',
               transition: 'width 0.25s, height 0.25s',
             }}
           >
             {/* Target Reticle Lines */}
             <div className="absolute inset-0 flex items-center justify-center opacity-40">
-              <div className="w-full h-[1px] bg-[#8B5CF6]" />
-              <div className="h-full w-[1px] bg-[#8B5CF6] absolute" />
+              <div className="w-full h-[1px] bg-[#C6DF6F]" />
+              <div className="h-full w-[1px] bg-[#C6DF6F] absolute" />
             </div>
           </motion.div>
         </>

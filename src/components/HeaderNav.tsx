@@ -1,16 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import {
-  ArrowUpRight,
-  ShoppingBag,
   Menu,
   X,
   User,
   Layers,
   Briefcase,
   Users,
-  Share2,
-  Sparkles,
-  Mail,
   ChevronRight,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -30,29 +25,19 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
   onOpenStartProject,
   onOpenWork,
   onOpenServices,
-  onOpenStore,
   onOpenTestimonials,
   onOpenAbout,
-  cartCount = 0,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('hero');
 
-  // Handle scroll state & active section detection
   useEffect(() => {
     const handleScroll = () => {
-      // Hide header in Hero section (top of page); show once scrolled down past 100px
-      if (window.scrollY > 100) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-        setMobileMenuOpen(false);
-      }
+      setIsScrolled(window.scrollY > 24);
 
-      // Detect active section based on scroll offset
       const sections = ['about', 'services', 'work', 'testimonials', 'contact'];
-      const scrollPos = window.scrollY + 200;
+      const scrollPos = window.scrollY + 220;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
@@ -70,7 +55,6 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile drawer on resize to desktop
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
@@ -85,7 +69,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
     setMobileMenuOpen(false);
     const el = document.getElementById(id);
     if (el) {
-      smoothScrollTo(`#${id}`, { offset: -30, duration: 1.1 });
+      smoothScrollTo(`#${id}`, { offset: -40, duration: 1.1 });
     } else {
       fallbackModal();
     }
@@ -100,158 +84,131 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
 
   return (
     <>
-      <AnimatePresence>
-        {isScrolled && (
-          <motion.header
-            initial={{ y: -80, opacity: 0, x: '-50%' }}
-            animate={{ y: 0, opacity: 1, x: '-50%' }}
-            exit={{ y: -80, opacity: 0, x: '-50%' }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed top-3 sm:top-4 left-1/2 z-50 w-[92%] sm:w-[84%] lg:w-auto min-w-[300px] lg:max-w-[660px] px-3 sm:px-4 py-2 sm:py-2.5 rounded-full border border-[#2a2d37] bg-[#15171c]/95 backdrop-blur-2xl shadow-[0_20px_45px_rgba(0,0,0,0.65)]"
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled
+            ? 'bg-[#151514]/85 backdrop-blur-xl border-b border-white/[0.06] py-3.5 shadow-[0_12px_35px_rgba(0,0,0,0.45)]'
+            : 'bg-transparent py-5 sm:py-6'
+        }`}
+      >
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
+          {/* Zone 1: Single-line Brand Wordmark */}
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              setMobileMenuOpen(false);
+              smoothScrollTo(0, { duration: 1.1 });
+            }}
+            className="font-brand text-lg sm:text-xl font-bold tracking-tight text-[#F5F5F3] hover:text-[#F0DB73] transition-colors whitespace-nowrap shrink-0"
           >
-            <div className="flex items-center justify-between gap-3 sm:gap-6">
-              {/* Brand logo */}
-              <div className="flex items-center pl-1">
-                <a
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    smoothScrollTo(0, { duration: 1.2 });
-                  }}
-                  className="font-brand text-base sm:text-lg font-black tracking-wider text-[#E5E2E1] hover:text-[#8B5CF6] transition-colors flex items-center gap-0.5"
-                >
-                  <span>BASITH</span>
-                  <span className="text-[#8B5CF6]">.</span>
-                </a>
-              </div>
+            Basith<span className="text-[#C6DF6F]">.</span>
+          </a>
 
-              {/* Desktop Center navigation links */}
-              <nav className="hidden lg:flex items-center space-x-0.5 text-xs font-medium text-[#CBC3D7]">
-                {navItems.map((item) => {
-                  const isActive = activeSection === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      onClick={() => scrollToSection(item.id, item.action)}
-                      className={`px-2.5 py-1 rounded-full transition-all cursor-pointer flex items-center space-x-1 ${
-                        isActive
-                          ? 'bg-[#8B5CF6]/20 text-white font-semibold border border-[#8B5CF6]/40 shadow-[0_0_10px_rgba(139,92,246,0.2)]'
-                          : 'hover:text-white hover:bg-[#252731]'
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                    </button>
-                  );
-                })}
-              </nav>
-
-              {/* Right controls */}
-              <div className="flex items-center space-x-2">
-                {/* Start Project / Contact button */}
+          {/* Zone 2: Clean Single-Line Nav Links */}
+          <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-[#C6C6C1]">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
                 <button
-                  onClick={() => scrollToSection('contact', onOpenStartProject)}
-                  className="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-[#8B5CF6] hover:bg-[#7c4dff] text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-white transition-all cursor-pointer shadow-[0_0_16px_rgba(139,92,246,0.35)] active:scale-95"
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.id, item.action)}
+                  className={`relative py-1 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    isActive ? 'text-[#F5F5F3]' : 'text-[#A0A09B] hover:text-[#F5F5F3]'
+                  }`}
                 >
-                  <span className="hidden min-[380px]:inline">Contact</span>
-                  <span className="inline min-[380px]:hidden">Hire</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span>{item.label}</span>
+                  <span
+                    className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] rounded-full bg-gradient-to-r from-[#F0DB73] to-[#87D67C] transition-transform duration-200 origin-left ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
                 </button>
+              );
+            })}
+          </nav>
 
-                {/* Mobile / Tablet Menu Toggle Button */}
-                <button
-                  onClick={() => setMobileMenuOpen((prev) => !prev)}
-                  className="lg:hidden flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#191b20] border border-[#2a2d37] text-[#E5E2E1] hover:text-white hover:border-[#8B5CF6]/50 transition-all cursor-pointer focus:outline-none"
-                  aria-label="Toggle navigation menu"
-                >
-                  {mobileMenuOpen ? (
-                    <X className="w-4 h-4 text-[#8B5CF6]" />
-                  ) : (
-                    <Menu className="w-4 h-4 text-[#CBC3D7]" />
-                  )}
-                </button>
-              </div>
-            </div>
-          </motion.header>
-        )}
-      </AnimatePresence>
+          {/* Zone 3: Single Outlined Pill Action matching reference */}
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenStartProject}
+              className="btn-outline-pill px-5 py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Start Project
+            </button>
 
-      {/* Mobile Animated Navigation Drawer */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-[#1C1D1B] text-[#F5F5F3] hover:border-[#C6DF6F] transition-colors cursor-pointer"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-4 h-4 text-[#F0DB73]" />
+              ) : (
+                <Menu className="w-4 h-4" />
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
-            {/* Backdrop Overlay */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
             />
 
-            {/* Floating Mobile Menu Container */}
             <motion.div
-              initial={{ opacity: 0, y: -20, scale: 0.95 }}
+              initial={{ opacity: 0, y: -16, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.95 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed top-16 sm:top-18 left-1/2 -translate-x-1/2 z-50 w-[90%] sm:w-[80%] max-w-[420px] rounded-[24px] bg-[#15171c]/98 backdrop-blur-2xl border border-[#2a2d37] p-4 sm:p-5 shadow-[0_25px_60px_rgba(0,0,0,0.8)] lg:hidden"
+              exit={{ opacity: 0, y: -16, scale: 0.97 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[400px] rounded-[24px] bg-[#1C1D1B]/98 backdrop-blur-2xl border border-white/10 p-5 shadow-[0_25px_60px_rgba(0,0,0,0.85)] lg:hidden"
             >
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#2a2d37]/80 px-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#958EA0]">
-                  Navigation
-                </span>
-                <span className="text-[10px] font-semibold text-[#8B5CF6] bg-[#8B5CF6]/15 px-2 py-0.5 rounded-full border border-[#8B5CF6]/30">
-                  Basith Portfolio
-                </span>
-              </div>
-
-              {/* Navigation Items List */}
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 {navItems.map((item) => {
                   const Icon = item.icon;
                   const isActive = activeSection === item.id;
                   return (
                     <button
                       key={item.id}
+                      type="button"
                       onClick={() => scrollToSection(item.id, item.action)}
-                      className={`w-full flex items-center justify-between p-3 rounded-2xl text-sm font-medium transition-all cursor-pointer ${
+                      className={`w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-medium transition-colors cursor-pointer ${
                         isActive
-                          ? 'bg-[#8B5CF6]/20 text-white font-semibold border border-[#8B5CF6]/40'
-                          : 'text-[#CBC3D7] hover:text-white hover:bg-[#252731]'
+                          ? 'bg-white/[0.08] text-[#F0DB73]'
+                          : 'text-[#C6C6C1] hover:text-white hover:bg-white/[0.04]'
                       }`}
                     >
-                      <div className="flex items-center space-x-3">
-                        <div
-                          className={`w-8 h-8 rounded-xl flex items-center justify-center ${
-                            isActive
-                              ? 'bg-[#8B5CF6] text-white'
-                              : 'bg-[#1e2029] text-[#8B5CF6]'
-                          }`}
-                        >
-                          <Icon className="w-4 h-4" />
-                        </div>
+                      <div className="flex items-center gap-3">
+                        <Icon className={`w-4 h-4 ${isActive ? 'text-[#C6DF6F]' : 'text-[#8E8E88]'}`} />
                         <span>{item.label}</span>
                       </div>
-                      <ChevronRight
-                        className={`w-4 h-4 transition-transform ${
-                          isActive ? 'text-[#8B5CF6] translate-x-1' : 'text-[#585366]'
-                        }`}
-                      />
+                      <ChevronRight className="w-4 h-4 text-[#8E8E88]" />
                     </button>
                   );
                 })}
               </div>
 
-              {/* Bottom Quick Contact CTA */}
-              <div className="mt-4 pt-3 border-t border-[#2a2d37]/80">
+              <div className="mt-4 pt-4 border-t border-white/[0.08]">
                 <button
-                  onClick={() => scrollToSection('contact', onOpenStartProject)}
-                  className="w-full flex items-center justify-center space-x-2 py-3 px-4 rounded-xl bg-[#8B5CF6] hover:bg-[#7c4dff] text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_25px_rgba(139,92,246,0.4)] transition-all cursor-pointer active:scale-98"
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenStartProject();
+                  }}
+                  className="btn-gradient-pill w-full py-3 px-5 text-sm cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4" />
-                  <span>Start a Project</span>
-                  <ArrowUpRight className="w-4 h-4 ml-1" />
+                  Start Project
                 </button>
               </div>
             </motion.div>

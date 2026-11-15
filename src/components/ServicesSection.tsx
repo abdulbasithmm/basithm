@@ -8,7 +8,7 @@ import {
   Video,
   Film,
   Palette,
-  CheckCircle2,
+  Check,
 } from 'lucide-react';
 import { basithServices } from '../data';
 
@@ -19,64 +19,17 @@ interface ServicesSectionProps {
 const getServiceIcon = (iconName: string) => {
   switch (iconName) {
     case 'layout':
-      return <Layout className="w-6 h-6 text-[#8B5CF6]" />;
+      return <Layout className="w-5 h-5 text-[#F0DB73]" />;
     case 'code':
-      return <Code2 className="w-6 h-6 text-[#38BDF8]" />;
+      return <Code2 className="w-5 h-5 text-[#C6DF6F]" />;
     case 'videocam':
-      return <Video className="w-6 h-6 text-[#EC4899]" />;
+      return <Video className="w-5 h-5 text-[#87D67C]" />;
     case 'movie_edit':
-      return <Film className="w-6 h-6 text-[#F59E0B]" />;
+      return <Film className="w-5 h-5 text-[#F0DB73]" />;
     case 'palette':
-      return <Palette className="w-6 h-6 text-[#10B981]" />;
+      return <Palette className="w-5 h-5 text-[#C6DF6F]" />;
     default:
-      return <Sparkles className="w-6 h-6 text-[#8B5CF6]" />;
-  }
-};
-
-const getServiceAccentColor = (id: string) => {
-  switch (id) {
-    case 'ui-design':
-      return {
-        border: 'hover:border-[#8B5CF6]/60',
-        glow: 'group-hover:bg-[#8B5CF6]/20',
-        text: 'group-hover:text-[#8B5CF6]',
-        badge: 'bg-[#8B5CF6]/10 text-[#8B5CF6] border-[#8B5CF6]/30',
-      };
-    case 'web-development':
-      return {
-        border: 'hover:border-[#38BDF8]/60',
-        glow: 'group-hover:bg-[#38BDF8]/20',
-        text: 'group-hover:text-[#38BDF8]',
-        badge: 'bg-[#38BDF8]/10 text-[#38BDF8] border-[#38BDF8]/30',
-      };
-    case 'motion-graphics':
-      return {
-        border: 'hover:border-[#EC4899]/60',
-        glow: 'group-hover:bg-[#EC4899]/20',
-        text: 'group-hover:text-[#EC4899]',
-        badge: 'bg-[#EC4899]/10 text-[#EC4899] border-[#EC4899]/30',
-      };
-    case 'video-editing':
-      return {
-        border: 'hover:border-[#F59E0B]/60',
-        glow: 'group-hover:bg-[#F59E0B]/20',
-        text: 'group-hover:text-[#F59E0B]',
-        badge: 'bg-[#F59E0B]/10 text-[#F59E0B] border-[#F59E0B]/30',
-      };
-    case 'graphic-design':
-      return {
-        border: 'hover:border-[#10B981]/60',
-        glow: 'group-hover:bg-[#10B981]/20',
-        text: 'group-hover:text-[#10B981]',
-        badge: 'bg-[#10B981]/10 text-[#10B981] border-[#10B981]/30',
-      };
-    default:
-      return {
-        border: 'hover:border-[#8B5CF6]/60',
-        glow: 'group-hover:bg-[#8B5CF6]/20',
-        text: 'group-hover:text-[#8B5CF6]',
-        badge: 'bg-[#8B5CF6]/10 text-[#8B5CF6] border-[#8B5CF6]/30',
-      };
+      return <Sparkles className="w-5 h-5 text-[#C6DF6F]" />;
   }
 };
 
@@ -84,92 +37,82 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenContact 
   return (
     <section
       id="services"
-      className="relative z-10 w-full py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-[1280px] mx-auto bg-transparent select-none overflow-hidden"
+      className="relative z-10 w-full py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto select-none overflow-hidden"
     >
-      {/* Main Outer Container */}
-      <div className="w-full bg-transparent p-0 relative overflow-hidden">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#1c1e27] border border-[#2e3140] text-[#8B5CF6] text-xs font-semibold tracking-wider shadow-sm">
-            <span>Our Services</span>
-            <div className="w-4 h-4 rounded-full bg-[#8B5CF6]/20 flex items-center justify-center text-[#8B5CF6]">
-              <Sparkles className="w-2.5 h-2.5" />
-            </div>
+      {/* Subtle Background Glow */}
+      <div className="absolute top-1/3 right-1/4 w-[450px] h-[320px] bg-[#C6DF6F]/8 blur-[140px] rounded-full pointer-events-none -z-10" />
+
+      {/* Section Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="space-y-3 max-w-xl">
+          <div className="text-xs font-medium text-[#C6DF6F] tracking-wide">
+            Capabilities
           </div>
-
-          <h2 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
-            Services & Expertise
+          <h2
+            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#F5F5F3] tracking-tight leading-[1.12]"
+            style={{ textWrap: 'balance' }}
+          >
+            Services &amp; Expertise.
           </h2>
-
-          <p className="text-[#958EA0] text-xs sm:text-sm leading-relaxed max-w-xl mx-auto">
-            High-impact visual solutions crafted to elevate your brand story through UI design, web development, motion graphics, and video production.
-          </p>
         </div>
 
-        {/* Services Bento Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {basithServices.map((service) => {
-            const accent = getServiceAccentColor(service.id);
-            return (
-              <motion.div
-                key={service.id}
-                whileHover={{
-                  y: -6,
-                  scale: 1.02,
-                  transition: { duration: 0.25 },
-                }}
-                onClick={() => {
-                  if (service.link) {
-                    window.location.href = service.link;
-                  } else {
-                    onOpenContact();
-                  }
-                }}
-                className={`rounded-[28px] bg-[#171822] border border-[#2a2d3c] ${accent.border} p-6 sm:p-8 flex flex-col justify-between relative group overflow-hidden transition-all duration-300 shadow-lg hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] cursor-pointer min-h-[320px]`}
-              >
-                {/* Background Glow */}
+        <p className="text-[#9C9C97] text-sm leading-relaxed max-w-md">
+          High-impact visual solutions crafted to elevate your brand story through UI design, web development, motion graphics, and video production.
+        </p>
+      </div>
+
+      {/* Services Bento Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {basithServices.map((service, idx) => (
+          <motion.div
+            key={service.id}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.5, delay: idx * 0.05 }}
+            onClick={() => {
+              if (service.link) {
+                window.location.href = service.link;
+              } else {
+                onOpenContact();
+              }
+            }}
+            className="rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] hover:border-[#C6DF6F]/50 p-6 sm:p-8 flex flex-col justify-between relative group overflow-hidden transition-all duration-300 shadow-[0_18px_40px_rgba(0,0,0,0.4)] hover:-translate-y-1 cursor-pointer min-h-[300px]"
+          >
+            {/* Subtle top-right hover warm glow */}
+            <div className="absolute -top-10 -right-10 w-36 h-36 bg-[#C6DF6F]/0 group-hover:bg-[#C6DF6F]/12 blur-[45px] rounded-full pointer-events-none transition-all duration-500" />
+
+            <div>
+              <div className="flex items-center justify-between mb-6">
+                <div className="w-12 h-12 rounded-2xl bg-[#252623] border border-white/[0.08] flex items-center justify-center group-hover:border-[#C6DF6F]/40 transition-colors">
+                  {getServiceIcon(service.icon)}
+                </div>
+                <div className="w-9 h-9 rounded-full bg-[#252623] border border-white/[0.08] flex items-center justify-center text-[#9C9C97] group-hover:bg-gradient-to-r group-hover:from-[#F0DB73] group-hover:to-[#87D67C] group-hover:text-[#141513] group-hover:border-transparent transition-all">
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+              </div>
+
+              <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#F5F5F3] tracking-tight mb-2.5 group-hover:text-[#F0DB73] transition-colors">
+                {service.title}
+              </h3>
+              <p className="text-[#9C9C97] text-xs sm:text-sm leading-relaxed mb-6">
+                {service.description}
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-white/[0.07] space-y-2">
+              {service.features.map((feature, fIdx) => (
                 <div
-                  className={`absolute top-0 right-0 w-36 h-36 bg-transparent blur-[50px] rounded-full pointer-events-none ${accent.glow} transition-all duration-500`}
-                />
-
-                {/* Top Row: Icon Badge & Arrow */}
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-[#1e202c] border border-[#2e3142] flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-300">
-                      {getServiceIcon(service.icon)}
-                    </div>
-                    <div className="w-8 h-8 rounded-full bg-[#1e202c] border border-[#2e3142] flex items-center justify-center text-[#958EA0] group-hover:text-white group-hover:border-white/30 transition-all">
-                      <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </div>
-                  </div>
-
-                  {/* Title & Description */}
-                  <h3
-                    className={`font-heading font-bold text-2xl text-white tracking-tight mb-3 transition-colors ${accent.text}`}
-                  >
-                    {service.title}
-                  </h3>
-                  <p className="text-[#958EA0] text-xs sm:text-sm leading-relaxed mb-6">
-                    {service.description}
-                  </p>
+                  key={fIdx}
+                  className="flex items-center gap-2.5 text-xs text-[#C6C6C1]"
+                >
+                  <Check className="w-3.5 h-3.5 text-[#87D67C] shrink-0" />
+                  <span>{feature}</span>
                 </div>
-
-                {/* Features Pills */}
-                <div className="pt-4 border-t border-[#252836] space-y-2">
-                  {service.features.map((feature, fIdx) => (
-                    <div
-                      key={fIdx}
-                      className="flex items-center space-x-2 text-xs text-[#CBD5E1]"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#8B5CF6] shrink-0" />
-                      <span>{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+              ))}
+            </div>
+          </motion.div>
+        ))}
       </div>
     </section>
   );

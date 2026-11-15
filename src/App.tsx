@@ -13,6 +13,7 @@ import { ModalState, StoreItem } from './types';
 import { MessageCircle } from 'lucide-react';
 import { personalBio } from './data';
 import { initLenis, destroyLenis, getLenis } from './utils/lenis';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 
 export default function App() {
   const [modalState, setModalState] = useState<ModalState>({
@@ -81,7 +82,10 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-[#131417] text-[#E5E2E1] flex flex-col justify-between overflow-x-hidden selection:bg-[#38BDF8] selection:text-[#030712] scroll-smooth">
+    <div className="relative min-h-screen w-full bg-[#151514] text-[#F5F5F3] flex flex-col justify-between overflow-x-hidden selection:bg-[#C6DF6F] selection:text-[#141513] scroll-smooth">
+      {/* Top Animated Scroll Progress Bar (Lenis-tracked) */}
+      <ScrollProgressBar />
+
       {/* Background Cinematic Gradients & Effects */}
       <div className="noise-overlay" />
       <div className="vignette-overlay" />

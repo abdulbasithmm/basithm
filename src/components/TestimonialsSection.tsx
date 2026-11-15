@@ -1,238 +1,107 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
-import { Sparkles } from 'lucide-react';
+import { clientStories } from '../data';
+import art1 from '../assets/images/regenerated_image_1787064418336.jpg';
+import art2 from '../assets/images/regenerated_image_1787064422197.jpg';
+import art3 from '../assets/images/regenerated_image_1787064427280.jpg';
 
-interface Testimonial {
-  id: string;
-  author: string;
-  role: string;
-  company: string;
-  quote: string;
-  date: string;
-}
-
-const testimonialsRow1: Testimonial[] = [
-  {
-    id: 't1',
-    author: 'Akhil Menon',
-    role: 'Creative Director',
-    company: 'Youflow Media',
-    quote:
-      "Basith has totally changed the way we handle video edits and motion visuals. Everything just clicks now, and we've seen awesome improvements in how efficiently we operate.",
-    date: 'June 10, 2024',
-  },
-  {
-    id: 't2',
-    author: 'Anoop Varghese',
-    role: 'Co-Founder',
-    company: 'Apex Digital',
-    quote:
-      "Working with Basith transformed our media campaign management completely. The visual style is intuitive, and we've noticed significant enhancements in our operational efficiency since we started.",
-    date: 'June 12, 2024',
-  },
-  {
-    id: 't3',
-    author: 'Favas Rahman',
-    role: 'Executive Producer',
-    company: 'Pulse Studios',
-    quote:
-      'Delivered top-tier motion graphics and video editing that exceeded our highest expectations. Their attention to detail and visual timing is unmatched in the industry.',
-    date: 'June 15, 2024',
-  },
-  {
-    id: 't1-dup',
-    author: 'Akhil Menon',
-    role: 'Creative Director',
-    company: 'Youflow Media',
-    quote:
-      "Basith has totally changed the way we handle video edits and motion visuals. Everything just clicks now, and we've seen awesome improvements in how efficiently we operate.",
-    date: 'June 10, 2024',
-  },
-  {
-    id: 't2-dup',
-    author: 'Anoop Varghese',
-    role: 'Co-Founder',
-    company: 'Apex Digital',
-    quote:
-      "Working with Basith transformed our media campaign management completely. The visual style is intuitive, and we've noticed significant enhancements in our operational efficiency since we started.",
-    date: 'June 12, 2024',
-  },
-];
-
-const testimonialsRow2: Testimonial[] = [
-  {
-    id: 't4',
-    author: 'Sreelakshmi Nair',
-    role: 'Head of Marketing',
-    company: 'Vibe Media',
-    quote:
-      'This team has completely transformed our brand workflows. The motion integration is seamless, with significant improvements in our operational efficiency and audience engagement.',
-    date: 'June 05, 2024',
-  },
-  {
-    id: 't5',
-    author: 'Vishnu Namboothiri',
-    role: 'Product Lead',
-    company: 'Horizon Records',
-    quote:
-      "The motion graphics and kinetic typography have revolutionized our media processes. Everything flows seamlessly now, and we've experienced remarkable gains in visual quality.",
-    date: 'June 08, 2024',
-  },
-  {
-    id: 't6',
-    author: 'Muhammed Shafi',
-    role: 'Operations Lead',
-    company: 'Nova Cinema',
-    quote:
-      "Basith has streamlined every aspect of our video operations. The speed, aesthetic sensibility, and reliability give us the confidence to execute high-volume projects without hesitation.",
-    date: 'June 10, 2024',
-  },
-  {
-    id: 't4-dup',
-    author: 'Sreelakshmi Nair',
-    role: 'Head of Marketing',
-    company: 'Vibe Media',
-    quote:
-      'This team has completely transformed our brand workflows. The motion integration is seamless, with significant improvements in our operational efficiency and audience engagement.',
-    date: 'June 05, 2024',
-  },
-  {
-    id: 't5-dup',
-    author: 'Vishnu Namboothiri',
-    role: 'Product Lead',
-    company: 'Horizon Records',
-    quote:
-      "The motion graphics and kinetic typography have revolutionized our media processes. Everything flows seamlessly now, and we've experienced remarkable gains in visual quality.",
-    date: 'June 08, 2024',
-  },
-];
+const storyArtworks = [art1, art2, art3];
 
 export const TestimonialsSection: React.FC = () => {
-  const [isPaused, setIsPaused] = useState(false);
-
   return (
     <section
       id="testimonials"
-      className="relative z-10 w-full py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-[1280px] mx-auto overflow-hidden bg-transparent select-none"
+      className="relative z-10 w-full py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-hidden select-none"
     >
-      {/* Signature Violet & Cyan Ambient Glow background */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-gradient-to-b from-[#8B5CF6]/15 via-[#38BDF8]/10 to-transparent blur-[140px] rounded-full pointer-events-none -z-10" />
+      {/* Subtle Warm Gold & Sage Ambient Glow */}
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[480px] h-[360px] bg-gradient-to-l from-[#5F8F8B]/12 via-[#C6DF6F]/8 to-transparent blur-[140px] rounded-full pointer-events-none -z-10" />
 
-      {/* Top Header Section matching exact layout with portfolio theme */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12 sm:mb-16"
-      >
-        {/* Left Headline Column */}
-        <div className="lg:col-span-7 space-y-4">
-          {/* Pill Badge */}
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#191b20] border border-[#2a2d37] text-[#8B5CF6] text-xs font-semibold tracking-wider shadow-sm">
-            <span>Testimonials</span>
-            <div className="w-4 h-4 rounded-full bg-[#8B5CF6]/20 flex items-center justify-center text-[#8B5CF6]">
-              <Sparkles className="w-2.5 h-2.5" />
-            </div>
+      {/* Reference Split: Left Editorial Heading + Right Protruding-Avatar Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+        {/* Left Column */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-4 space-y-4"
+        >
+          <div className="text-xs font-medium text-[#C6DF6F] tracking-wide">
+            Testimonials
           </div>
 
-          <h2 className="font-heading font-normal text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.12]">
-            What Clients think <br />
-            <span className="bg-gradient-to-r from-white via-[#E5E2E1] to-[#8B5CF6] bg-clip-text text-transparent">
-              about our Services
-            </span>
+          <h2
+            className="font-heading font-bold text-3xl sm:text-4xl lg:text-[44px] text-[#F5F5F3] tracking-tight leading-[1.12]"
+            style={{ textWrap: 'balance' }}
+          >
+            Top Client <br />
+            Stories.
           </h2>
-        </div>
 
-        {/* Right Description Column */}
-        <div className="lg:col-span-5 pb-1">
-          <p className="text-[#958EA0] text-xs sm:text-sm leading-relaxed max-w-lg">
-            Our creative media studio is transforming the way creators and brands deliver their stories. Here's what some of our partners have to say about their experience with Abdul Basith MM.
+          <p className="text-[#9C9C97] text-sm leading-relaxed max-w-xs">
+            Hear from creative founders, directors, and producers who have partnered with Abdul Basith MM on visual campaigns.
           </p>
-        </div>
-      </motion.div>
+        </motion.div>
 
-      {/* Animated Sliding Cards Container (Dual Marquee Rows) */}
-      <div
-        className="relative w-full space-y-6 overflow-hidden py-2"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        {/* Edge Fade Gradients for smooth carousel transition matching canvas background */}
-        <div className="absolute top-0 bottom-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-[#131417] to-transparent z-20 pointer-events-none" />
-        <div className="absolute top-0 bottom-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-[#131417] to-transparent z-20 pointer-events-none" />
+        {/* Right Column: Cards with Protruding Circular Avatar & Bottom Artwork Strip */}
+        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-8">
+          {clientStories.map((story, idx) => {
+            const initials = story.author
+              .split(' ')
+              .map((part) => part[0])
+              .join('')
+              .slice(0, 2)
+              .toUpperCase();
 
-        {/* Row 1: Sliding Left */}
-        <div className="flex w-full overflow-hidden">
-          <motion.div
-            className="flex gap-5 sm:gap-6 shrink-0"
-            animate={isPaused ? {} : { x: ['0%', '-50%'] }}
-            transition={{
-              duration: 28,
-              ease: 'linear',
-              repeat: Infinity,
-            }}
-          >
-            {testimonialsRow1.map((item) => (
-              <TestimonialCard key={item.id} item={item} />
-            ))}
-            {testimonialsRow1.map((item) => (
-              <TestimonialCard key={`${item.id}-loop`} item={item} />
-            ))}
-          </motion.div>
-        </div>
+            return (
+              <motion.article
+                key={story.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="relative rounded-[24px] bg-[#1D1E1C] border border-white/[0.07] hover:border-[#C6DF6F]/40 pt-10 pb-3 px-3 flex flex-col justify-between transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.45)] group"
+              >
+                {/* Protruding Circular Avatar at Top Center */}
+                <div className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full p-0.5 bg-[#151514] border-2 border-[#2E302C] shadow-lg">
+                  <div
+                    className={`w-full h-full rounded-full bg-gradient-to-br ${story.avatarBg} flex items-center justify-center font-heading font-bold text-sm text-[#141513]`}
+                  >
+                    {initials}
+                  </div>
+                </div>
 
-        {/* Row 2: Sliding Right */}
-        <div className="flex w-full overflow-hidden">
-          <motion.div
-            className="flex gap-5 sm:gap-6 shrink-0"
-            animate={isPaused ? {} : { x: ['-50%', '0%'] }}
-            transition={{
-              duration: 30,
-              ease: 'linear',
-              repeat: Infinity,
-            }}
-          >
-            {testimonialsRow2.map((item) => (
-              <TestimonialCard key={item.id} item={item} />
-            ))}
-            {testimonialsRow2.map((item) => (
-              <TestimonialCard key={`${item.id}-loop`} item={item} />
-            ))}
-          </motion.div>
+                {/* Card Copy */}
+                <div className="px-3 text-center space-y-2 mb-4">
+                  <div className="text-[#E9A36B] font-heading font-bold text-lg leading-none">
+                    &ldquo;
+                  </div>
+                  <h3 className="font-heading font-bold text-base text-[#F5F5F3]">
+                    {story.author}
+                  </h3>
+                  <div className="text-[11px] text-[#8E8E88]">
+                    {story.role} · {story.company}
+                  </div>
+                  <p className="text-xs text-[#C6C6C1] leading-relaxed line-clamp-3 pt-1">
+                    {story.quote}
+                  </p>
+                </div>
+
+                {/* Bottom Rounded Artwork Strip matching reference cards */}
+                <div className="w-full h-28 rounded-[16px] overflow-hidden bg-[#151514] relative">
+                  <img
+                    src={storyArtworks[idx % storyArtworks.length]}
+                    alt={`${story.company} project visual`}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>
-  );
-};
-
-// Subcomponent for individual testimonial card with brand theme
-const TestimonialCard: React.FC<{ item: Testimonial }> = ({ item }) => {
-  return (
-    <motion.div
-      whileHover={{ y: -4, scale: 1.02 }}
-      transition={{ duration: 0.25 }}
-      className="w-[300px] sm:w-[360px] md:w-[400px] shrink-0 p-6 rounded-3xl bg-[#15161c] border border-[#2a2d37] hover:border-[#8B5CF6]/60 shadow-[0_15px_40px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_50px_rgba(139,92,246,0.2)] flex flex-col justify-between transition-all duration-300 relative group cursor-pointer"
-    >
-      {/* Top Author Header: Name + Role/Company (clean, no avatar, no stars) */}
-      <div className="mb-4 pb-3 border-b border-[#282a33]/60">
-        <h3 className="font-heading font-extrabold text-[#E5E2E1] group-hover:text-white transition-colors text-sm sm:text-base leading-tight">
-          {item.author}
-        </h3>
-        <p className="text-[11px] sm:text-xs text-[#8E8799] font-medium mt-1">
-          {item.role}, <span className="text-[#8B5CF6] font-semibold">{item.company}</span>
-        </p>
-      </div>
-
-      {/* Quote Narrative Body */}
-      <p className="text-[#CBC3D7] text-xs sm:text-sm leading-relaxed mb-6 font-normal">
-        "{item.quote}"
-      </p>
-
-      {/* Bottom Date */}
-      <div className="pt-2 border-t border-[#282a33]/60 text-[11px] sm:text-xs font-mono text-[#958EA0]">
-        {item.date}
-      </div>
-    </motion.div>
   );
 };

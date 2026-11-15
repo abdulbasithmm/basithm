@@ -3,6 +3,9 @@ import Lenis from 'lenis';
 let lenisInstance: Lenis | null = null;
 let rafId: number | null = null;
 
+export type LenisScrollHandler = (lenis: Lenis) => void;
+const scrollListeners = new Set<LenisScrollHandler>();
+
 export const initLenis = (): Lenis | null => {
   if (typeof window === 'undefined') return null;
 
@@ -18,6 +21,16 @@ export const initLenis = (): Lenis | null => {
       infinite: false,
     });
 
+    lenisInstance.on('scroll', (e) => {
+      scrollListeners.forEach((listener) => {
+        try {
+          listener(e);
+        } catch (err) {
+          console.error('Error in Lenis scroll listener:', err);
+        }
+      });
+    });
+
     const raf = (time: number) => {
       lenisInstance?.raf(time);
       rafId = requestAnimationFrame(raf);
@@ -31,6 +44,27 @@ export const initLenis = (): Lenis | null => {
 
 export const getLenis = (): Lenis | null => lenisInstance;
 
+/**
+ * Register a scroll callback to receive Lenis scroll updates.
+ * Fires immediately with the current state if Lenis is already instantiated.
+ * Returns an unsubscribe cleanup function.
+ */
+export const onLenisScroll = (listener: LenisScrollHandler): (() => void) => {
+  scrollListeners.add(listener);
+
+  if (lenisInstance) {
+    try {
+      listener(lenisInstance);
+    } catch (err) {
+      console.error('Error in Lenis scroll listener:', err);
+    }
+  }
+
+  return () => {
+    scrollListeners.delete(listener);
+  };
+};
+
 export const destroyLenis = () => {
   if (rafId !== null) {
     cancelAnimationFrame(rafId);
@@ -40,6 +74,7 @@ export const destroyLenis = () => {
     lenisInstance.destroy();
     lenisInstance = null;
   }
+  scrollListeners.clear();
 };
 
 export const smoothScrollTo = (

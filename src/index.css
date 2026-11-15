@@ -26,37 +26,38 @@ html {
 
 @layer base {
   :root {
-    --bg-dark: #131417;
-    --bg-surface: #18191f;
-    --bg-card: #1c1d24;
-    --bg-elevated: #22242c;
-    --bg-bright: #2b2d37;
+    --bg-dark: #151514;
+    --bg-surface: #1C1D1B;
+    --bg-card: #1F201E;
+    --bg-elevated: #262724;
+    --bg-bright: #30322E;
 
-    --accent-primary: #8B5CF6;
-    --accent-light: #D0BCFF;
-    --accent-cyan: #06B6D4;
-    --accent-aqua: #4CD7F6;
-    --accent-emerald: #10B981;
-    --accent-mint: #4EDEA3;
+    --accent-gold: #F0DB73;
+    --accent-lime: #C6DF6F;
+    --accent-sage: #87D67C;
+    --accent-olive: #687A52;
 
-    --text-main: #EAE8E7;
-    --text-secondary: #CBC3D7;
-    --text-muted: #958EA0;
+    --text-main: #F5F5F3;
+    --text-secondary: #C6C6C1;
+    --text-muted: #8E8E88;
 
-    --font-sans: 'Poppins', sans-serif;
-    --font-heading: 'Poppins', sans-serif;
-    --font-brand: 'Poppins', sans-serif;
-    --font-serif: 'Poppins', sans-serif;
+    --font-sans: 'DM Sans', 'Plus Jakarta Sans', sans-serif;
+    --font-heading: 'Plus Jakarta Sans', sans-serif;
+    --font-brand: 'Plus Jakarta Sans', sans-serif;
   }
 
   * {
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-heading, .font-brand {
+    font-family: var(--font-heading);
   }
 
   body {
-    background-color: #131417;
+    background-color: #151514;
     color: var(--text-main);
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-sans);
     min-height: 100vh;
     margin: 0;
     padding: 0;
@@ -64,63 +65,76 @@ html {
   }
 }
 
-/* Custom Typography Utility Classes */
-.font-brand {
-  font-family: 'Poppins', sans-serif;
+/* Signature Lime-Gold Gradient Pill Button matching reference UI */
+.btn-gradient-pill {
+  background: linear-gradient(90deg, #F0DB73 0%, #C6DF6F 52%, #87D67C 100%);
+  color: #141513;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease, box-shadow 0.25s ease;
 }
 
-.font-heading {
-  font-family: 'Poppins', sans-serif;
+.btn-gradient-pill:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 12px 30px rgba(198, 223, 111, 0.25);
+  transform: translateY(-1px);
 }
 
-.font-body {
-  font-family: 'Poppins', sans-serif;
+.btn-gradient-pill:active {
+  transform: scale(0.98);
 }
 
-.font-serif-italic {
-  font-family: 'Poppins', sans-serif;
-  font-style: italic;
-  font-weight: 400;
+/* Signature Outlined Header Pill Button */
+.btn-outline-pill {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #F5F5F3;
+  border-radius: 9999px;
+  background: transparent;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Glassmorphism Styles with Sophisticated Gray Tone */
+.btn-outline-pill:hover {
+  border-color: #C6DF6F;
+  color: #F0DB73;
+  background: rgba(198, 223, 111, 0.06);
+}
+
+/* Matte Obsidian Surface Cards */
 .glass-panel {
-  background: #18191f;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid #282a33;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  background: rgba(29, 30, 28, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
 }
 
 .glass-panel-hover {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background 0.3s ease;
 }
 
 .glass-panel-hover:hover {
-  background: #1e2027;
-  border-color: #383b48;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transform: translateY(-4px);
+  background: rgba(36, 37, 34, 0.94);
+  border-color: rgba(198, 223, 111, 0.35);
+  transform: translateY(-3px);
 }
 
-/* Button Glass Effect */
+/* Secondary Matte Pill Button */
 .glass-button-secondary {
-  background: #1c1d23;
+  background: rgba(34, 35, 32, 0.9);
   backdrop-filter: blur(12px);
-  border: 1px solid #2c2e38;
-  color: #E5E2E1;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F5F5F3;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-button-secondary:hover {
-  background: #242630;
-  border-color: #434756;
-  color: #ffffff;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-  transform: translateY(-2px);
+  background: rgba(44, 46, 42, 0.95);
+  border-color: rgba(198, 223, 111, 0.5);
+  color: #F0DB73;
+  transform: translateY(-1px);
 }
 
-/* Noise Texture Overlay */
+/* Subtle Matte Grain Overlay */
 .noise-overlay {
   position: fixed;
   top: 0;
@@ -139,33 +153,7 @@ html {
   inset: 0;
   pointer-events: none;
   z-index: 2;
-  background: radial-gradient(circle at center, transparent 45%, rgba(19, 20, 23, 0.75) 100%);
-}
-
-/* Diagonal Overlay Shape */
-.diagonal-overlay {
-  position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 120%;
-  height: 140%;
-  background: linear-gradient(135deg, transparent 20%, rgba(19, 20, 23, 0.85) 50%, rgba(28, 29, 36, 0.98) 75%);
-  transform: rotate(-15deg);
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Background Typography Text (DESIGNER) */
-.bg-designer-text {
-  font-family: var(--font-brand);
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  color: #E5E2E1;
-  opacity: 0.14;
-  user-select: none;
-  line-height: 0.85;
-  white-space: nowrap;
-  text-shadow: 0 0 40px rgba(255, 255, 255, 0.05);
+  background: radial-gradient(circle at center, transparent 50%, rgba(12, 12, 11, 0.72) 100%);
 }
 
 /* Infinite Marquee ticker */
@@ -177,11 +165,27 @@ html {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 30s linear infinite;
+  animation: marquee 32s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* Slow circular stamp spin */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+/* Shimmer Animation for Progress Bar */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
 }
 
 /* Custom Scrollbar */
@@ -189,14 +193,12 @@ html {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #131417;
+  background: #151514;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2b2d37;
+  background: #2f312d;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3c3f4e;
+  background: #474a44;
 }
-
-
