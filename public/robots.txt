@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://basith-mm.vercel.app/sitemap.xml

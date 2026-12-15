@@ -134,13 +134,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
   const socialLinks = [
     {
-      icon: Instagram,
-      href: 'https://www.instagram.com/baz_ith_mm2/',
-      label: 'Instagram (@baz_ith_mm2)',
-      color: 'hover:text-[#F0DB73] hover:border-[#F0DB73]/40',
-      isExternalProfile: true,
-    },
-    {
       icon: Linkedin,
       href: 'https://www.linkedin.com/in/abdul-basith-mm/',
       label: 'LinkedIn (Abdul Basith MM)',
@@ -148,11 +141,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
       isExternalProfile: true,
     },
     {
-      icon: Globe,
-      href: 'https://basith-design-nu.vercel.app/',
-      label: 'Graphic Design Portfolio',
-      color: 'hover:text-[#C6DF6F] hover:border-[#C6DF6F]/40',
+      icon: Instagram,
+      href: 'https://www.instagram.com/baz_ith_m2/',
+      label: 'Instagram (@baz_ith_m2)',
+      color: 'hover:text-[#F0DB73] hover:border-[#F0DB73]/40',
       isExternalProfile: true,
+    },
+    {
+      icon: Globe,
+      href: 'https://x.com/njanbasith',
+      label: 'X / Twitter (@njanbasith)',
+      color: 'hover:text-[#F0DB73] hover:border-[#F0DB73]/40',
+      isExternalProfile: true,
+      isX: true,
     },
     {
       icon: MessageCircle,
@@ -209,7 +210,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             <div className="w-full relative aspect-square sm:aspect-[4/3] lg:aspect-square rounded-[18px] overflow-hidden bg-gradient-to-tr from-[#262A22] via-[#3A3F2B] to-[#C6DF6F]/40 p-1 flex items-center justify-center">
               <img
                 src={portraitImg}
-                alt={personalBio.name}
+                alt="Abdul Basith MM — Entrepreneur, Businessman and Graphic Designer"
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover rounded-[15px] transition-transform duration-700 group-hover:scale-105"
               />
@@ -251,15 +254,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 variants={listItemVariants}
                 className="text-[#9C9C97] text-xs sm:text-sm leading-relaxed pt-1"
               >
-                <strong className="font-extrabold text-[#F5F5F3]">Abdul Basith MM (Abdul Basith)</strong> is an{' '}
+                <strong className="font-extrabold text-[#F5F5F3]">Abdul Basith MM</strong> is an{' '}
                 <strong className="font-semibold text-[#E6E6E2]">
-                  entrepreneur, businessman, and graphic designer
+                  entrepreneur and graphic designer
                 </strong>{' '}
-                leading <strong className="font-semibold text-[#F0DB73]">Basith Frames</strong>. Skilled in{' '}
+                from <strong className="font-semibold text-[#F0DB73]">Kerala, India</strong>, interested in{' '}
                 <strong className="font-semibold text-[#C6C6C1]">
-                  Graphic Design, Branding, Motion Graphics, Video Editing, UI Design, and Web Development
+                  business, creative design, technology, and digital innovation
                 </strong>
-                , he combines business strategy and visual craft to build standout brands.
+                . Also known as Abdul Basith and Basith MM, he focuses on visual craft and modern digital projects.
               </motion.p>
             </motion.div>
 
@@ -363,18 +366,23 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             <div className="p-3 rounded-2xl bg-[#151514] border border-white/[0.06] grid grid-cols-4 gap-2 place-items-center mb-6">
               {socialLinks.map((soc, sIdx) => {
                 const Icon = soc.icon;
-                const isPortfolio = soc.href === 'https://basith-design-nu.vercel.app/';
                 return (
                   <a
                     key={sIdx}
                     href={soc.href}
-                    target={soc.href.startsWith('http') && !isPortfolio ? '_blank' : undefined}
+                    target="_blank"
                     rel={soc.isExternalProfile ? 'me noopener noreferrer' : 'noopener noreferrer'}
                     aria-label={soc.label}
                     className={`w-10 h-10 rounded-xl bg-[#252623] border border-white/[0.07] flex items-center justify-center text-[#C6C6C1] transition-all duration-200 hover:scale-105 ${soc.color}`}
                     title={soc.label}
                   >
-                    <Icon className="w-4 h-4" />
+                    {'isX' in soc && soc.isX ? (
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                      </svg>
+                    ) : (
+                      <Icon className="w-4 h-4" />
+                    )}
                   </a>
                 );
               })}

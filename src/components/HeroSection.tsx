@@ -100,8 +100,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
   return (
     <section
       id="hero"
-      itemScope
-      itemType="https://schema.org/Person"
+      aria-label="Abdul Basith MM Overview"
       className="snap-start scroll-mt-0 relative w-full pt-28 sm:pt-32 lg:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-x-clip"
     >
       {/* Organic Ambient Background Glows */}
@@ -117,10 +116,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6 space-y-5 text-left z-10"
         >
-          <div
-            itemProp="jobTitle"
-            className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-semibold text-[#C6DF6F] tracking-wide"
-          >
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-semibold text-[#C6DF6F] tracking-wide">
             <span>Entrepreneur</span>
             <span className="text-white/30" aria-hidden="true">·</span>
             <span>Businessman</span>
@@ -129,7 +125,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
           </div>
 
           <h1
-            itemProp="name"
             className="font-heading font-extrabold text-[#F5F5F3] tracking-tight leading-[1.05]"
             style={{
               fontSize: 'clamp(2.55rem, 5vw, 4.4rem)',
@@ -144,17 +139,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
             <span className="text-[#C6DF6F]">.</span>
           </h1>
 
-          {/* Factual Overview Sentence (Bold Name + Semi-Bold Roles for Readers & Google Overview) */}
-          <p
-            itemProp="description"
-            className="text-[#C6C6C1] text-sm sm:text-base leading-relaxed max-w-xl font-normal"
-          >
-            <strong className="font-extrabold text-[#F5F5F3]">Abdul Basith MM</strong> is an Indian{' '}
+          {/* Verified Profile Summary */}
+          <p className="text-[#C6C6C1] text-sm sm:text-base leading-relaxed max-w-xl font-normal">
+            <strong className="font-extrabold text-[#F5F5F3]">Abdul Basith MM</strong> is an{' '}
             <strong className="font-semibold text-[#F0DB73]">
-              entrepreneur, businessman, graphic designer, motion graphics designer, video editor, UI designer, and web developer
+              entrepreneur, businessman, and graphic designer
             </strong>{' '}
-            from Kondotty, Malappuram, Kerala, and the founder of{' '}
-            <strong className="font-semibold text-[#F5F5F3]">Basith Frames</strong>.
+            from <strong className="font-semibold text-[#F5F5F3]">Kerala, India</strong>, interested in business, creative design, technology, and digital innovation.
           </p>
 
           {/* Expandable Profile Details ("Show more" Overview Drawer) */}
@@ -186,16 +177,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                       <div>
                         <span className="text-[#8E8E88] block">Full Name</span>
-                        <span className="font-extrabold text-[#F5F5F3]">Abdul Basith MM (Basith)</span>
+                        <span className="font-extrabold text-[#F5F5F3]">Abdul Basith MM</span>
                       </div>
                       <div>
-                        <span className="text-[#8E8E88] block">Venture</span>
-                        <span className="font-semibold text-[#F0DB73]">Founder, Basith Frames</span>
+                        <span className="text-[#8E8E88] block">Also Known As</span>
+                        <span className="font-semibold text-[#F0DB73]">Abdul Basith · Basith MM · Basith</span>
                       </div>
                       <div>
-                        <span className="text-[#8E8E88] block">Disciplines</span>
+                        <span className="text-[#8E8E88] block">Focus Areas</span>
                         <span className="font-semibold text-[#E6E6E2]">
-                          Entrepreneurship · Graphic Design · Motion · Video · UI &amp; Web
+                          Business · Creative Design · Technology · Digital Innovation
                         </span>
                       </div>
                       <div>
@@ -207,24 +198,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
                       </div>
                     </div>
 
-                    {/* Quick Action Links matching Overview Actions */}
+                    {/* Official Profile & Action Links */}
                     <div className="pt-3 border-t border-white/[0.07] flex flex-wrap items-center gap-2.5 text-xs">
-                      <a
-                        href="tel:+919496660968"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#252623] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] font-semibold transition-colors whitespace-nowrap shrink-0"
-                      >
-                        <Phone className="w-3.5 h-3.5" />
-                        <span>Call</span>
-                      </a>
-                      <a
-                        href="https://www.instagram.com/baz_ith_mm2/"
-                        target="_blank"
-                        rel="me noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#252623] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] font-semibold transition-colors whitespace-nowrap shrink-0"
-                      >
-                        <Instagram className="w-3.5 h-3.5" />
-                        <span>@baz_ith_mm2</span>
-                      </a>
                       <a
                         href="https://www.linkedin.com/in/abdul-basith-mm/"
                         target="_blank"
@@ -235,8 +210,34 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
                         <span>LinkedIn</span>
                       </a>
                       <a
+                        href="https://www.instagram.com/baz_ith_m2/"
+                        target="_blank"
+                        rel="me noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#252623] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] font-semibold transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <Instagram className="w-3.5 h-3.5" />
+                        <span>@baz_ith_m2</span>
+                      </a>
+                      <a
+                        href="https://x.com/njanbasith"
+                        target="_blank"
+                        rel="me noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#252623] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] font-semibold transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                        <span>@njanbasith</span>
+                      </a>
+                      <a
+                        href="tel:+919496660968"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#252623] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] font-semibold transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>Call</span>
+                      </a>
+                      <a
                         href="https://basith-design-nu.vercel.app/"
-                        rel="me"
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#252623] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] font-semibold transition-colors whitespace-nowrap shrink-0"
                       >
                         <Globe className="w-3.5 h-3.5" />
@@ -321,9 +322,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
             {/* Portrait Container */}
             <div className="relative z-10 w-[260px] sm:w-[300px] h-[310px] sm:h-[360px] rounded-[36px] overflow-hidden border border-white/15 shadow-[0_30px_70px_rgba(0,0,0,0.65)] bg-[#1C1D1B]">
               <img
-                itemProp="image"
                 src={heroPortrait}
-                alt="Abdul Basith MM — Entrepreneur, Businessman & Graphic Designer"
+                alt="Abdul Basith MM — Entrepreneur, Businessman and Graphic Designer from Kerala, India"
+                width={300}
+                height={360}
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center contrast-110"
               />
@@ -395,6 +400,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
                   <img
                     src={thumb.src}
                     alt={thumb.alt}
+                    width={44}
+                    height={44}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />

@@ -260,19 +260,9 @@ export const ContactSection: React.FC = () => {
               Basith<span className="text-[#C6DF6F]">.</span>
             </a>
             <p className="text-xs text-[#8E8E88] leading-relaxed max-w-xs">
-              <span className="text-[#F5F5F3] font-medium">Abdul Basith MM (Abdul Basith)</span> — Entrepreneur, businessman, graphic designer, motion graphics artist, video editor, UI designer, and web developer from Kondotty, Malappuram, Kerala, India.
+              <span className="text-[#F5F5F3] font-medium">Abdul Basith MM</span> is an entrepreneur and graphic designer from Kerala, India, interested in business, creative design, technology, and digital innovation.
             </p>
             <div className="flex items-center gap-2.5 pt-1">
-              <a
-                href="https://www.instagram.com/baz_ith_mm2/"
-                target="_blank"
-                rel="me noopener noreferrer"
-                aria-label="Instagram (@baz_ith_mm2)"
-                title="Instagram (@baz_ith_mm2)"
-                className="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] flex items-center justify-center transition-colors"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
               <a
                 href="https://www.linkedin.com/in/abdul-basith-mm/"
                 target="_blank"
@@ -284,8 +274,29 @@ export const ContactSection: React.FC = () => {
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
+                href="https://www.instagram.com/baz_ith_m2/"
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-label="Instagram (@baz_ith_m2)"
+                title="Instagram (@baz_ith_m2)"
+                className="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] flex items-center justify-center transition-colors"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href="https://x.com/njanbasith"
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-label="X / Twitter (@njanbasith)"
+                title="X (@njanbasith)"
+                className="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] flex items-center justify-center transition-colors"
+              >
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+              <a
                 href="https://basith-design-nu.vercel.app/"
-                rel="me"
                 aria-label="Graphic Design Portfolio"
                 title="Graphic Design Portfolio"
                 className="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] flex items-center justify-center transition-colors"
@@ -379,16 +390,6 @@ export const ContactSection: React.FC = () => {
               <ul className="space-y-2.5 text-[#8E8E88]">
                 <li>
                   <a
-                    href="https://www.instagram.com/baz_ith_mm2/"
-                    target="_blank"
-                    rel="me noopener noreferrer"
-                    className="hover:text-[#F0DB73] transition-colors"
-                  >
-                    Instagram (@baz_ith_mm2)
-                  </a>
-                </li>
-                <li>
-                  <a
                     href="https://www.linkedin.com/in/abdul-basith-mm/"
                     target="_blank"
                     rel="me noopener noreferrer"
@@ -399,12 +400,22 @@ export const ContactSection: React.FC = () => {
                 </li>
                 <li>
                   <a
-                    href={personalBio.whatsappUrl}
+                    href="https://www.instagram.com/baz_ith_m2/"
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                     className="hover:text-[#F0DB73] transition-colors"
                   >
-                    WhatsApp
+                    Instagram (@baz_ith_m2)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://x.com/njanbasith"
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="hover:text-[#F0DB73] transition-colors"
+                  >
+                    X (@njanbasith)
                   </a>
                 </li>
                 <li>
@@ -422,7 +433,7 @@ export const ContactSection: React.FC = () => {
               <div className="font-heading font-bold text-[#F5F5F3] text-sm">Studio</div>
               <ul className="space-y-2.5 text-[#8E8E88]">
                 <li>{personalBio.brandName}</li>
-                <li>Kondotty, Malappuram, Kerala</li>
+                <li>Kerala, India</li>
                 <li>{personalBio.phone}</li>
               </ul>
             </div>

@@ -91,7 +91,9 @@ export const TestimonialsSection: React.FC = () => {
                 <div className="w-full h-28 rounded-[16px] overflow-hidden bg-[#151514] relative">
                   <img
                     src={storyArtworks[idx % storyArtworks.length]}
-                    alt={`${story.company} project visual`}
+                    alt={`${story.company} creative project showcase for ${story.author}`}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />

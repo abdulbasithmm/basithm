@@ -17,26 +17,17 @@ export const personalBio = {
     'Entrepreneur',
     'Businessman',
     'Graphic Designer',
-    'Motion Graphics',
-    'Video Editor',
-    'UI Designer',
-    'Web Developer',
   ],
-  location: 'Kondotty, Malappuram, Kerala, India',
+  location: 'Kerala, India',
+  website: 'https://basith-mm.vercel.app/',
   email: 'basithmm08@gmail.com',
   phone: '+91 94966 60968',
   whatsappUrl: 'https://wa.me/919496660968?text=Hi%20Basith!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.',
-  bio1: 'Abdul Basith MM (Abdul Basith / Basith) is an entrepreneur, businessman, graphic designer, motion graphics artist, video editor, UI designer, and web developer from Kondotty, Malappuram, Kerala, India. Founder of Basith Frames, he builds high-impact visual identities, promotional campaigns, and modern web experiences.',
-  bio2: 'Focused on entrepreneurship, branding, and digital media production, he partners with businesses, founders, and creators worldwide.'
+  bio1: 'Abdul Basith MM is an entrepreneur and graphic designer from Kerala, India, interested in business, creative design, technology, and digital innovation.',
+  bio2: 'Known as Abdul Basith and Basith MM, he focuses on graphic design, branding, visual storytelling, and digital projects.'
 };
 
 export const socialProfiles = [
-  {
-    id: 'instagram',
-    label: 'Instagram',
-    handle: '@baz_ith_mm2',
-    url: 'https://www.instagram.com/baz_ith_mm2/',
-  },
   {
     id: 'linkedin',
     label: 'LinkedIn',
@@ -44,10 +35,16 @@ export const socialProfiles = [
     url: 'https://www.linkedin.com/in/abdul-basith-mm/',
   },
   {
-    id: 'portfolio',
-    label: 'Graphic Design Portfolio',
-    handle: 'basith-design-nu.vercel.app',
-    url: 'https://basith-design-nu.vercel.app/',
+    id: 'instagram',
+    label: 'Instagram',
+    handle: '@baz_ith_m2',
+    url: 'https://www.instagram.com/baz_ith_m2/',
+  },
+  {
+    id: 'x',
+    label: 'X (Twitter)',
+    handle: '@njanbasith',
+    url: 'https://x.com/njanbasith',
   },
 ];
 
