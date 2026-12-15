@@ -5,9 +5,7 @@ import {
   Globe,
   Instagram,
   Linkedin,
-  Facebook,
   MessageCircle,
-  Mail,
   Award,
 } from 'lucide-react';
 import { personalBio } from '../data';
@@ -137,8 +135,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   const socialLinks = [
     {
       icon: Instagram,
-      href: 'https://www.instagram.com/baz_ith_m2/',
-      label: 'Instagram (@baz_ith_m2)',
+      href: 'https://www.instagram.com/baz_ith_mm2/',
+      label: 'Instagram (@baz_ith_mm2)',
       color: 'hover:text-[#F0DB73] hover:border-[#F0DB73]/40',
       isExternalProfile: true,
     },
@@ -150,20 +148,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
       isExternalProfile: true,
     },
     {
-      icon: Facebook,
-      href: 'https://facebook.com/basithframes',
-      label: 'Facebook (@basithframes)',
-      color: 'hover:text-[#F0DB73] hover:border-[#F0DB73]/40',
-      isExternalProfile: true,
-    },
-    {
-      icon: MessageCircle,
-      href: personalBio.whatsappUrl,
-      label: 'WhatsApp',
-      color: 'hover:text-[#87D67C] hover:border-[#87D67C]/40',
-      isExternalProfile: false,
-    },
-    {
       icon: Globe,
       href: 'https://basith-design-nu.vercel.app/',
       label: 'Graphic Design Portfolio',
@@ -171,10 +155,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
       isExternalProfile: true,
     },
     {
-      icon: Mail,
-      href: `mailto:${personalBio.email}`,
-      label: 'Email',
-      color: 'hover:text-[#F0DB73] hover:border-[#F0DB73]/40',
+      icon: MessageCircle,
+      href: personalBio.whatsappUrl,
+      label: 'WhatsApp',
+      color: 'hover:text-[#87D67C] hover:border-[#87D67C]/40',
       isExternalProfile: false,
     },
   ];
@@ -245,23 +229,37 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
               <motion.h3
                 variants={listItemVariants}
-                className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-[#F5F5F3] tracking-tight leading-none"
+                className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#F5F5F3] tracking-tight leading-none"
               >
-                {personalBio.name}
+                Abdul <span className="text-[#F0DB73]">Basith</span> MM
               </motion.h3>
 
               <motion.div
                 variants={listItemVariants}
-                className="text-xs sm:text-sm font-medium text-[#C6DF6F] tracking-wide"
+                className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-semibold text-[#C6DF6F] tracking-wide"
               >
-                {personalBio.title} · {personalBio.location}
+                <span>Entrepreneur</span>
+                <span className="text-white/30" aria-hidden="true">·</span>
+                <span>Businessman</span>
+                <span className="text-white/30" aria-hidden="true">·</span>
+                <span>Graphic Designer</span>
+                <span className="text-white/30" aria-hidden="true">·</span>
+                <span className="text-[#9C9C97] font-medium">{personalBio.location}</span>
               </motion.div>
 
               <motion.p
                 variants={listItemVariants}
                 className="text-[#9C9C97] text-xs sm:text-sm leading-relaxed pt-1"
               >
-                Entrepreneur, businessman, and creative professional skilled in Graphic Design, Branding, Social Media, Motion Graphics, Video Editing, UI Design, and Web Development. Founder of Basith Frames, combining business vision, creativity, and technology to build impactful digital brands and engaging online experiences.
+                <strong className="font-extrabold text-[#F5F5F3]">Abdul Basith MM (Abdul Basith)</strong> is an{' '}
+                <strong className="font-semibold text-[#E6E6E2]">
+                  entrepreneur, businessman, and graphic designer
+                </strong>{' '}
+                leading <strong className="font-semibold text-[#F0DB73]">Basith Frames</strong>. Skilled in{' '}
+                <strong className="font-semibold text-[#C6C6C1]">
+                  Graphic Design, Branding, Motion Graphics, Video Editing, UI Design, and Web Development
+                </strong>
+                , he combines business strategy and visual craft to build standout brands.
               </motion.p>
             </motion.div>
 
@@ -362,7 +360,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             variants={itemVariants}
             className="md:col-span-12 lg:col-span-3 rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-5 sm:p-6 flex flex-col justify-between shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:border-[#C6DF6F]/40 transition-colors duration-300 group"
           >
-            <div className="p-3 rounded-2xl bg-[#151514] border border-white/[0.06] grid grid-cols-3 gap-2 place-items-center mb-6">
+            <div className="p-3 rounded-2xl bg-[#151514] border border-white/[0.06] grid grid-cols-4 gap-2 place-items-center mb-6">
               {socialLinks.map((soc, sIdx) => {
                 const Icon = soc.icon;
                 const isPortfolio = soc.href === 'https://basith-design-nu.vercel.app/';
@@ -373,10 +371,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                     target={soc.href.startsWith('http') && !isPortfolio ? '_blank' : undefined}
                     rel={soc.isExternalProfile ? 'me noopener noreferrer' : 'noopener noreferrer'}
                     aria-label={soc.label}
-                    className={`w-9 h-9 rounded-xl bg-[#252623] border border-white/[0.07] flex items-center justify-center text-[#C6C6C1] transition-all duration-200 hover:scale-105 ${soc.color}`}
+                    className={`w-10 h-10 rounded-xl bg-[#252623] border border-white/[0.07] flex items-center justify-center text-[#C6C6C1] transition-all duration-200 hover:scale-105 ${soc.color}`}
                     title={soc.label}
                   >
-                    <Icon className="w-3.5 h-3.5" />
+                    <Icon className="w-4 h-4" />
                   </a>
                 );
               })}

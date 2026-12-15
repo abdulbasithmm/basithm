@@ -31,7 +31,7 @@ export default function App() {
     };
   }, []);
 
-  // Resolve canonical, OpenGraph, and JSON-LD URLs to the active production origin for crawlers
+  // Resolve canonical, OpenGraph, thumbnail, and JSON-LD URLs to the active production origin for crawlers
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const origin = window.location.origin;
@@ -45,20 +45,26 @@ export default function App() {
       if (el) el.content = content;
     };
 
+    setMeta('meta[name="thumbnail"]', `${origin}/abdul-basith-mm.jpg`);
     setMeta('meta[property="og:url"]', pageUrl);
-    setMeta('meta[property="og:image"]', `${origin}/og-image.jpg`);
-    setMeta('meta[name="twitter:image"]', `${origin}/og-image.jpg`);
+    setMeta('meta[name="twitter:image"]', `${origin}/abdul-basith-mm.jpg`);
+
+    const ogImages = document.querySelectorAll<HTMLMetaElement>('meta[property="og:image"]');
+    ogImages.forEach((meta) => {
+      if (meta.content.startsWith('/')) {
+        meta.content = `${origin}${meta.content}`;
+      }
+    });
 
     const schemaEl = document.getElementById('person-schema');
     if (schemaEl?.textContent) {
       try {
         const updated = schemaEl.textContent
           .replace(/"url":\s*"\/"/g, `"url": "${pageUrl}"`)
-          .replace(/"url":\s*"\/abdul-basith-mm\.jpg"/g, `"url": "${origin}/abdul-basith-mm.jpg"`)
-          .replace(/"url":\s*"\/og-image\.jpg"/g, `"url": "${origin}/og-image.jpg"`)
-          .replace(/"image":\s*"\/og-image\.jpg"/g, `"image": "${origin}/og-image.jpg"`)
+          .replace(/"(url|contentUrl|image)":\s*"\/abdul-basith-mm\.jpg"/g, `"$1": "${origin}/abdul-basith-mm.jpg"`)
+          .replace(/"(url|image)":\s*"\/og-image\.jpg"/g, `"$1": "${origin}/og-image.jpg"`)
           .replace(/"logo":\s*"\/favicon-512x512\.png"/g, `"logo": "${origin}/favicon-512x512.png"`)
-          .replace(/"@id":\s*"#(person|profilepage|website|organization)"/g, `"@id": "${pageUrl}#$1"`);
+          .replace(/"@id":\s*"#(person|profilepage|website|organization|primaryimage)"/g, `"@id": "${pageUrl}#$1"`);
         schemaEl.textContent = updated;
       } catch {
         // Keep static JSON-LD fallback if parsing fails

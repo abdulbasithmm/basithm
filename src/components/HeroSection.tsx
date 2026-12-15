@@ -1,6 +1,17 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  ChevronDown,
+  Phone,
+  Share2,
+  Globe,
+  Instagram,
+  Linkedin,
+  MapPin,
+  Check,
+} from 'lucide-react';
 import { smoothScrollTo } from '../utils/lenis';
+import { personalBio } from '../data';
 import heroPortrait from '../assets/images/hero_portrait_suit_1785661247796.jpg';
 import thumb1 from '../assets/images/regenerated_image_1787064430748.jpg';
 import thumb2 from '../assets/images/regenerated_image_1787064432160.jpg';
@@ -52,6 +63,9 @@ const CircularStampBadge = () => (
 );
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
+  const [showMoreDetails, setShowMoreDetails] = useState(false);
+  const [copiedShare, setCopiedShare] = useState(false);
+
   const collaboratorThumbs = [
     { src: thumb1, alt: 'Editorial portfolio design' },
     { src: thumb2, alt: '3D key art poster' },
@@ -60,39 +74,197 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
     { src: thumb5, alt: 'Stage silhouette visual' },
   ];
 
+  const handleShareProfile = async () => {
+    const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
+    const shareData = {
+      title: 'Abdul Basith MM – Entrepreneur, Businessman & Graphic Designer',
+      text: 'Abdul Basith MM (Abdul Basith) — Entrepreneur, Businessman, Graphic Designer, Motion Graphics Artist, Video Editor, UI Designer & Web Developer.',
+      url: shareUrl,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+      if (navigator.clipboard && shareUrl) {
+        await navigator.clipboard.writeText(shareUrl);
+        setCopiedShare(true);
+        setTimeout(() => setCopiedShare(false), 2000);
+      }
+    } catch {
+      // User cancelled share sheet
+    }
+  };
+
   return (
     <section
       id="hero"
+      itemScope
+      itemType="https://schema.org/Person"
       className="snap-start scroll-mt-0 relative w-full pt-28 sm:pt-32 lg:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-x-clip"
     >
-      {/* Organic Ambient Background Glows matching reference image */}
+      {/* Organic Ambient Background Glows */}
       <div className="absolute -top-10 right-[12%] w-[420px] sm:w-[540px] h-[420px] bg-gradient-to-br from-[#F0DB73]/18 via-[#C6DF6F]/12 to-[#5F8F8B]/10 blur-[130px] rounded-full pointer-events-none -z-10" />
       <div className="absolute top-1/3 -left-24 w-[360px] h-[360px] bg-[#687A52]/12 blur-[120px] rounded-full pointer-events-none -z-10" />
 
       {/* Split Hero Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        {/* Left Column: Bold Headline + Copy + Signature Pill & Arrow CTA */}
+        {/* Left Column: Extra-Bold Name + Semi-Bold Roles + Overview + Show More */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-6 space-y-6 text-left z-10"
+          className="lg:col-span-6 space-y-5 text-left z-10"
         >
+          <div
+            itemProp="jobTitle"
+            className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-semibold text-[#C6DF6F] tracking-wide"
+          >
+            <span>Entrepreneur</span>
+            <span className="text-white/30" aria-hidden="true">·</span>
+            <span>Businessman</span>
+            <span className="text-white/30" aria-hidden="true">·</span>
+            <span>Graphic Designer</span>
+          </div>
+
           <h1
-            className="font-heading font-bold text-[#F5F5F3] tracking-tight leading-[1.08]"
+            itemProp="name"
+            className="font-heading font-extrabold text-[#F5F5F3] tracking-tight leading-[1.05]"
             style={{
-              fontSize: 'clamp(2.5rem, 4.8vw, 4.25rem)',
+              fontSize: 'clamp(2.55rem, 5vw, 4.4rem)',
               textWrap: 'balance',
             }}
           >
-            Discover Visual{' '}
-            <span className="block">Craft &amp; Motion</span>
-            <span className="block">Design.</span>
+            <span className="font-extrabold">Abdul</span>{' '}
+            <span className="font-extrabold bg-gradient-to-r from-[#F0DB73] via-[#C6DF6F] to-[#87D67C] bg-clip-text text-transparent">
+              Basith
+            </span>{' '}
+            <span className="font-extrabold">MM</span>
+            <span className="text-[#C6DF6F]">.</span>
           </h1>
 
-          <p className="text-[#9C9C97] text-sm sm:text-base leading-relaxed max-w-md font-normal">
-            Abdul Basith MM (Abdul Basith) is an entrepreneur, businessman, graphic designer, motion graphics artist, video editor, UI designer, and web developer crafting impactful brands and digital experiences.
+          {/* Factual Overview Sentence (Bold Name + Semi-Bold Roles for Readers & Google Overview) */}
+          <p
+            itemProp="description"
+            className="text-[#C6C6C1] text-sm sm:text-base leading-relaxed max-w-xl font-normal"
+          >
+            <strong className="font-extrabold text-[#F5F5F3]">Abdul Basith MM</strong> is an Indian{' '}
+            <strong className="font-semibold text-[#F0DB73]">
+              entrepreneur, businessman, graphic designer, motion graphics designer, video editor, UI designer, and web developer
+            </strong>{' '}
+            from Kondotty, Malappuram, Kerala, and the founder of{' '}
+            <strong className="font-semibold text-[#F5F5F3]">Basith Frames</strong>.
           </p>
+
+          {/* Expandable Profile Details ("Show more" Overview Drawer) */}
+          <div className="pt-0.5 max-w-xl">
+            <button
+              type="button"
+              onClick={() => setShowMoreDetails((prev) => !prev)}
+              aria-expanded={showMoreDetails}
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#C6DF6F] hover:text-[#F0DB73] transition-colors cursor-pointer py-1"
+            >
+              <span>{showMoreDetails ? 'Show less details' : 'Show more details'}</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${
+                  showMoreDetails ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            <AnimatePresence initial={false}>
+              {showMoreDetails && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-3 rounded-2xl bg-[#1C1D1B] border border-white/[0.08] p-4 sm:p-5 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                      <div>
+                        <span className="text-[#8E8E88] block">Full Name</span>
+                        <span className="font-extrabold text-[#F5F5F3]">Abdul Basith MM (Basith)</span>
+                      </div>
+                      <div>
+                        <span className="text-[#8E8E88] block">Venture</span>
+                        <span className="font-semibold text-[#F0DB73]">Founder, Basith Frames</span>
+                      </div>
+                      <div>
+                        <span className="text-[#8E8E88] block">Disciplines</span>
+                        <span className="font-semibold text-[#E6E6E2]">
+                          Entrepreneurship · Graphic Design · Motion · Video · UI &amp; Web
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-[#8E8E88] block">Location</span>
+                        <span className="font-semibold text-[#E6E6E2] inline-flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-[#C6DF6F] shrink-0" />
+                          <span>{personalBio.location}</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Quick Action Links matching Overview Actions */}
+                    <div className="pt-3 border-t border-white/[0.07] flex flex-wrap items-center gap-2.5 text-xs">
+                      <a
+                        href="tel:+919496660968"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#252623] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] font-semibold transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>Call</span>
+                      </a>
+                      <a
+                        href="https://www.instagram.com/baz_ith_mm2/"
+                        target="_blank"
+                        rel="me noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#252623] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] font-semibold transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <Instagram className="w-3.5 h-3.5" />
+                        <span>@baz_ith_mm2</span>
+                      </a>
+                      <a
+                        href="https://www.linkedin.com/in/abdul-basith-mm/"
+                        target="_blank"
+                        rel="me noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#252623] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] font-semibold transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <Linkedin className="w-3.5 h-3.5" />
+                        <span>LinkedIn</span>
+                      </a>
+                      <a
+                        href="https://basith-design-nu.vercel.app/"
+                        rel="me"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#252623] hover:bg-[#C6DF6F] text-[#F5F5F3] hover:text-[#141513] font-semibold transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <Globe className="w-3.5 h-3.5" />
+                        <span>Design Site</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleShareProfile}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#252623] hover:bg-[#F0DB73] text-[#F5F5F3] hover:text-[#141513] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      >
+                        {copiedShare ? (
+                          <>
+                            <Check className="w-3.5 h-3.5" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Share2 className="w-3.5 h-3.5" />
+                            <span>Share</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           {/* Action Row: Signature Gradient Pill + Learn More Arrow Link */}
           <div className="flex flex-wrap items-center gap-6 pt-2">
@@ -107,7 +279,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
             <button
               type="button"
               onClick={() => smoothScrollTo('#work', { offset: -64 })}
-              className="inline-flex items-center gap-3 text-sm font-medium text-[#F5F5F3] hover:text-[#F0DB73] transition-colors cursor-pointer group whitespace-nowrap shrink-0 py-2"
+              className="inline-flex items-center gap-3 text-sm font-semibold text-[#F5F5F3] hover:text-[#F0DB73] transition-colors cursor-pointer group whitespace-nowrap shrink-0 py-2"
             >
               <span>Learn More</span>
               <ElongatedArrow />
@@ -136,13 +308,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
                   <stop offset="100%" stopColor="#77C97E" />
                 </linearGradient>
               </defs>
-              {/* Main organic liquid blob behind portrait */}
               <path
                 d="M95,120 C125,55 215,40 275,78 C335,116 355,195 332,268 C308,342 225,375 152,350 C78,325 45,250 62,182 C70,152 80,145 95,120 Z"
                 fill="url(#heroBlobGrad)"
                 opacity="0.92"
               />
-              {/* Floating organic droplets matching reference */}
               <circle cx="88" cy="72" r="9" fill="#C6DF6F" opacity="0.85" />
               <ellipse cx="362" cy="312" rx="22" ry="26" fill="url(#heroBlobGrad)" opacity="0.85" />
               <circle cx="318" cy="366" r="10" fill="#87D67C" opacity="0.8" />
@@ -151,15 +321,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
             {/* Portrait Container */}
             <div className="relative z-10 w-[260px] sm:w-[300px] h-[310px] sm:h-[360px] rounded-[36px] overflow-hidden border border-white/15 shadow-[0_30px_70px_rgba(0,0,0,0.65)] bg-[#1C1D1B]">
               <img
+                itemProp="image"
                 src={heroPortrait}
-                alt="Abdul Basith MM (Abdul Basith) — Entrepreneur, Businessman, Graphic Designer & Motion Artist"
+                alt="Abdul Basith MM — Entrepreneur, Businessman & Graphic Designer"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center contrast-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#151514]/80 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-[#F5F5F3]/90">
-                <span className="font-semibold tracking-tight">Abdul Basith MM</span>
-                <span className="text-[#C6DF6F] font-medium">Kerala, India</span>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#151514]/85 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-[#F5F5F3]/95">
+                <span className="font-extrabold tracking-tight">Abdul Basith MM</span>
+                <span className="text-[#C6DF6F] font-semibold">Kerala, India</span>
               </div>
             </div>
 

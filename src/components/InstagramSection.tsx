@@ -47,12 +47,12 @@ export const InstagramSection: React.FC = () => {
             <span>Social Feed</span>
           </div>
           <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#F5F5F3] tracking-tight">
-            Follow <span className="text-[#F0DB73]">@baz_ith_m2</span> on Instagram
+            Follow <span className="text-[#F0DB73]">@baz_ith_mm2</span> on Instagram
           </h2>
         </div>
 
         <a
-          href="https://www.instagram.com/baz_ith_m2/"
+          href="https://www.instagram.com/baz_ith_mm2/"
           target="_blank"
           rel="me noopener noreferrer"
           className="btn-outline-pill px-5 py-2.5 text-xs font-medium flex items-center space-x-2 cursor-pointer group whitespace-nowrap shrink-0"
@@ -122,13 +122,13 @@ export const InstagramSection: React.FC = () => {
                 >
                   <div className="w-full flex items-center justify-between pb-3 px-1">
                     <a
-                      href="https://www.instagram.com/baz_ith_m2/"
+                      href="https://www.instagram.com/baz_ith_mm2/"
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="me noopener noreferrer"
                       className="flex items-center space-x-2 text-xs font-semibold text-[#C6C6C1] hover:text-white transition-colors bg-white/10 hover:bg-white/15 px-3.5 py-1.5 rounded-full backdrop-blur-md border border-white/10 shadow-lg"
                     >
                       <Instagram className="w-3.5 h-3.5 text-[#F0DB73]" />
-                      <span>@baz_ith_m2</span>
+                      <span>@baz_ith_mm2</span>
                       <ArrowUpRight className="w-3 h-3 text-[#C6DF6F]" />
                     </a>
 

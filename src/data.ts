@@ -12,7 +12,7 @@ export const personalBio = {
   name: 'Abdul Basith MM',
   shortName: 'Abdul Basith',
   brandName: 'Basith Frames',
-  title: 'Entrepreneur, Businessman & Creative Designer',
+  title: 'Entrepreneur, Businessman & Graphic Designer',
   roles: [
     'Entrepreneur',
     'Businessman',
@@ -22,50 +22,26 @@ export const personalBio = {
     'UI Designer',
     'Web Developer',
   ],
-  location: 'Malappuram, Kerala, India',
+  location: 'Kondotty, Malappuram, Kerala, India',
   email: 'basithmm08@gmail.com',
   phone: '+91 94966 60968',
   whatsappUrl: 'https://wa.me/919496660968?text=Hi%20Basith!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.',
-  bio1: 'Abdul Basith MM (also known as Abdul Basith and Basith) is an Indian entrepreneur, businessman, graphic designer, motion graphics artist, video editor, UI designer, and web developer. Founder of Basith Frames, he specializes in brand identities, visual storytelling, event edits, promotional media, and modern web experiences.',
-  bio2: 'Based in Malappuram, Kerala, India, he leads creative digital ventures and collaborates with global brands, founders, and creators.'
+  bio1: 'Abdul Basith MM (Abdul Basith / Basith) is an entrepreneur, businessman, graphic designer, motion graphics artist, video editor, UI designer, and web developer from Kondotty, Malappuram, Kerala, India. Founder of Basith Frames, he builds high-impact visual identities, promotional campaigns, and modern web experiences.',
+  bio2: 'Focused on entrepreneurship, branding, and digital media production, he partners with businesses, founders, and creators worldwide.'
 };
 
 export const socialProfiles = [
   {
     id: 'instagram',
     label: 'Instagram',
-    handle: '@baz_ith_m2',
-    url: 'https://www.instagram.com/baz_ith_m2/',
+    handle: '@baz_ith_mm2',
+    url: 'https://www.instagram.com/baz_ith_mm2/',
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
     handle: 'in/abdul-basith-mm',
     url: 'https://www.linkedin.com/in/abdul-basith-mm/',
-  },
-  {
-    id: 'x',
-    label: 'X (Twitter)',
-    handle: '@njanbasith',
-    url: 'https://x.com/njanbasith',
-  },
-  {
-    id: 'facebook',
-    label: 'Facebook',
-    handle: '@basithframes',
-    url: 'https://facebook.com/basithframes',
-  },
-  {
-    id: 'pinterest',
-    label: 'Pinterest',
-    handle: '@basithm2',
-    url: 'https://in.pinterest.com/basithm2/',
-  },
-  {
-    id: 'reddit',
-    label: 'Reddit',
-    handle: 'u/basithmm',
-    url: 'https://www.reddit.com/user/basithmm/',
   },
   {
     id: 'portfolio',
