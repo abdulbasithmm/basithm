@@ -63,7 +63,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
   return (
     <section
       id="hero"
-      className="relative w-full pt-28 sm:pt-32 lg:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-hidden"
+      className="snap-start scroll-mt-0 relative w-full pt-28 sm:pt-32 lg:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-x-clip"
     >
       {/* Organic Ambient Background Glows matching reference image */}
       <div className="absolute -top-10 right-[12%] w-[420px] sm:w-[540px] h-[420px] bg-gradient-to-br from-[#F0DB73]/18 via-[#C6DF6F]/12 to-[#5F8F8B]/10 blur-[130px] rounded-full pointer-events-none -z-10" />
@@ -91,7 +91,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
           </h1>
 
           <p className="text-[#9C9C97] text-sm sm:text-base leading-relaxed max-w-md font-normal">
-            Abdul Basith MM is a visual storyteller and motion designer crafting expressive brand graphics, event edits, and interactive digital experiences.
+            Abdul Basith MM (Abdul Basith) is an entrepreneur, businessman, graphic designer, motion graphics artist, video editor, UI designer, and web developer crafting impactful brands and digital experiences.
           </p>
 
           {/* Action Row: Signature Gradient Pill + Learn More Arrow Link */}
@@ -106,7 +106,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
 
             <button
               type="button"
-              onClick={() => smoothScrollTo('#work', { offset: -40 })}
+              onClick={() => smoothScrollTo('#work', { offset: -64 })}
               className="inline-flex items-center gap-3 text-sm font-medium text-[#F5F5F3] hover:text-[#F0DB73] transition-colors cursor-pointer group whitespace-nowrap shrink-0 py-2"
             >
               <span>Learn More</span>
@@ -152,7 +152,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
             <div className="relative z-10 w-[260px] sm:w-[300px] h-[310px] sm:h-[360px] rounded-[36px] overflow-hidden border border-white/15 shadow-[0_30px_70px_rgba(0,0,0,0.65)] bg-[#1C1D1B]">
               <img
                 src={heroPortrait}
-                alt="Abdul Basith MM — Motion & Graphic Designer"
+                alt="Abdul Basith MM (Abdul Basith) — Entrepreneur, Businessman, Graphic Designer & Motion Artist"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center contrast-110"
               />
@@ -212,7 +212,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
 
             <button
               type="button"
-              onClick={() => smoothScrollTo('#work', { offset: -40 })}
+              onClick={() => smoothScrollTo('#work', { offset: -64 })}
               className="flex items-center -space-x-2.5 group cursor-pointer"
               aria-label="Jump to featured works"
             >

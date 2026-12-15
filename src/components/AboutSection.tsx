@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion, type Variants } from 'motion/react';
 import {
   ArrowUpRight,
   Globe,
   Instagram,
+  Linkedin,
+  Facebook,
   MessageCircle,
   Mail,
   Award,
 } from 'lucide-react';
 import { personalBio } from '../data';
 import portraitImg from '../assets/images/hero_portrait_suit_1785661247796.jpg';
-import { smoothScrollTo } from '../utils/lenis';
 
 interface AboutSectionProps {
   onOpenContact: () => void;
@@ -49,20 +50,73 @@ const CircleArrow = () => (
   </div>
 );
 
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
 export const AboutSection: React.FC<AboutSectionProps> = ({
   onOpenContact,
 }) => {
   const [showCredentialsModal, setShowCredentialsModal] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+
+  const containerVariants: Variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.1,
+        delayChildren: shouldReduceMotion ? 0 : 0.05,
+      },
+    },
+  };
+
+  const itemVariants: Variants = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduceMotion ? 0 : 28,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduceMotion ? 0.2 : 0.65,
+        ease: EASE_OUT_EXPO,
+      },
+    },
+  };
+
+  const listContainerVariants: Variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.08,
+        delayChildren: shouldReduceMotion ? 0 : 0.1,
+      },
+    },
+  };
+
+  const listItemVariants: Variants = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduceMotion ? 0 : 14,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduceMotion ? 0.15 : 0.45,
+        ease: EASE_OUT_EXPO,
+      },
+    },
+  };
 
   const experiences = [
     {
       period: '2024 – PRESENT',
-      role: 'Creative Director & Visual Designer',
-      company: 'Freelance / Independent',
+      role: 'Entrepreneur, Businessman & Creative Director',
+      company: 'Basith Frames / Independent',
     },
     {
       period: '2025 – 2026',
-      role: 'Motion Graphics & Graphic Design & Web Design',
+      role: 'Motion Graphics, Graphic Design & Web Design',
       company: 'Al Hidaya Islamic Academy, Kalamassery',
     },
     {
@@ -82,59 +136,92 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
   const socialLinks = [
     {
+      icon: Instagram,
+      href: 'https://www.instagram.com/baz_ith_m2/',
+      label: 'Instagram (@baz_ith_m2)',
+      color: 'hover:text-[#F0DB73] hover:border-[#F0DB73]/40',
+      isExternalProfile: true,
+    },
+    {
+      icon: Linkedin,
+      href: 'https://www.linkedin.com/in/abdul-basith-mm/',
+      label: 'LinkedIn (Abdul Basith MM)',
+      color: 'hover:text-[#C6DF6F] hover:border-[#C6DF6F]/40',
+      isExternalProfile: true,
+    },
+    {
+      icon: Facebook,
+      href: 'https://facebook.com/basithframes',
+      label: 'Facebook (@basithframes)',
+      color: 'hover:text-[#F0DB73] hover:border-[#F0DB73]/40',
+      isExternalProfile: true,
+    },
+    {
       icon: MessageCircle,
       href: personalBio.whatsappUrl,
       label: 'WhatsApp',
       color: 'hover:text-[#87D67C] hover:border-[#87D67C]/40',
-    },
-    {
-      icon: Instagram,
-      href: 'https://instagram.com/basithframes',
-      label: 'Instagram',
-      color: 'hover:text-[#F0DB73] hover:border-[#F0DB73]/40',
+      isExternalProfile: false,
     },
     {
       icon: Globe,
-      href: '#work',
-      label: 'Portfolio',
+      href: 'https://basith-design-nu.vercel.app/',
+      label: 'Graphic Design Portfolio',
       color: 'hover:text-[#C6DF6F] hover:border-[#C6DF6F]/40',
-      onClick: (e: React.MouseEvent) => {
-        e.preventDefault();
-        smoothScrollTo('#work', { offset: -40, duration: 1.1 });
-      },
+      isExternalProfile: true,
     },
     {
       icon: Mail,
       href: `mailto:${personalBio.email}`,
       label: 'Email',
       color: 'hover:text-[#F0DB73] hover:border-[#F0DB73]/40',
+      isExternalProfile: false,
     },
   ];
 
   return (
     <section
       id="about"
-      className="relative z-10 w-full py-14 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-hidden"
+      className="scroll-snap-section snap-start scroll-mt-16 relative z-10 w-full py-14 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-x-clip"
     >
       {/* Section Header */}
-      <div className="mb-10 sm:mb-12 space-y-2">
-        <div className="text-xs font-medium text-[#C6DF6F] tracking-wide">
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        className="mb-10 sm:mb-12 space-y-2"
+      >
+        <motion.div
+          variants={itemVariants}
+          className="text-xs font-medium text-[#C6DF6F] tracking-wide"
+        >
           Profile &amp; Background
-        </div>
-        <h2
+        </motion.div>
+        <motion.h2
+          variants={itemVariants}
           className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#F5F5F3] tracking-tight"
           style={{ textWrap: 'balance' }}
         >
           Self-Summary.
-        </h2>
-      </div>
+        </motion.h2>
+      </motion.div>
 
       {/* Bento Grid Container */}
       <div className="space-y-5">
         {/* ================= ROW 1: Avatar + Bio Summary ================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+        >
           {/* Left Avatar Card */}
-          <div className="lg:col-span-5 rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-4 shadow-[0_18px_40px_rgba(0,0,0,0.45)] flex flex-col justify-center items-center relative overflow-hidden group hover:border-[#C6DF6F]/40 transition-all duration-300">
+          <motion.div
+            variants={itemVariants}
+            className="lg:col-span-5 rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-4 shadow-[0_18px_40px_rgba(0,0,0,0.45)] flex flex-col justify-center items-center relative overflow-hidden group hover:border-[#C6DF6F]/40 transition-colors duration-300"
+          >
             <div className="w-full relative aspect-square sm:aspect-[4/3] lg:aspect-square rounded-[18px] overflow-hidden bg-gradient-to-tr from-[#262A22] via-[#3A3F2B] to-[#C6DF6F]/40 p-1 flex items-center justify-center">
               <img
                 src={portraitImg}
@@ -144,29 +231,44 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               />
               <div className="absolute inset-0 rounded-[15px] bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Bio Card */}
-          <div className="lg:col-span-7 rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-6 sm:p-8 lg:p-9 shadow-[0_18px_40px_rgba(0,0,0,0.45)] flex flex-col justify-between relative group hover:border-[#C6DF6F]/40 transition-all duration-300">
-            <div className="space-y-3 sm:space-y-4">
-              <div className="flex items-start">
+          <motion.div
+            variants={itemVariants}
+            className="lg:col-span-7 rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-6 sm:p-8 lg:p-9 shadow-[0_18px_40px_rgba(0,0,0,0.45)] flex flex-col justify-between relative group hover:border-[#C6DF6F]/40 transition-colors duration-300"
+          >
+            <motion.div variants={listContainerVariants} className="space-y-3 sm:space-y-4">
+              <motion.div variants={listItemVariants} className="flex items-start">
                 <HangingStar />
-              </div>
+              </motion.div>
 
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-[#F5F5F3] tracking-tight leading-none">
+              <motion.h3
+                variants={listItemVariants}
+                className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-[#F5F5F3] tracking-tight leading-none"
+              >
                 {personalBio.name}
-              </h3>
+              </motion.h3>
 
-              <div className="text-xs sm:text-sm font-medium text-[#C6DF6F] tracking-wide">
-                {personalBio.location}
-              </div>
+              <motion.div
+                variants={listItemVariants}
+                className="text-xs sm:text-sm font-medium text-[#C6DF6F] tracking-wide"
+              >
+                {personalBio.title} · {personalBio.location}
+              </motion.div>
 
-              <p className="text-[#9C9C97] text-xs sm:text-sm leading-relaxed pt-1">
-                Creative professional skilled in Graphic Design, Branding, Social Media, Motion Graphics, Video Editing, and Web Development. I combine creativity and technology to build impactful digital brands and engaging online experiences. Always eager to learn, innovate, and collaborate on creative projects.
-              </p>
-            </div>
+              <motion.p
+                variants={listItemVariants}
+                className="text-[#9C9C97] text-xs sm:text-sm leading-relaxed pt-1"
+              >
+                Entrepreneur, businessman, and creative professional skilled in Graphic Design, Branding, Social Media, Motion Graphics, Video Editing, UI Design, and Web Development. Founder of Basith Frames, combining business vision, creativity, and technology to build impactful digital brands and engaging online experiences.
+              </motion.p>
+            </motion.div>
 
-            <div className="pt-5 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-4 mt-5">
+            <motion.div
+              variants={listItemVariants}
+              className="pt-5 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-4 mt-5"
+            >
               <div className="flex items-center gap-6 sm:gap-8 text-xs text-[#8E8E88]">
                 <div className="tabular-nums">
                   <span className="font-heading font-bold text-[#F5F5F3] text-base mr-1">0.5+</span> Year Exp.
@@ -178,22 +280,31 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                   <span className="font-heading font-bold text-[#F5F5F3] text-base mr-1">100%</span> Delivery
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
+            </motion.div>
+          </motion.div>
+        </motion.div>
 
         {/* ================= ROW 2: Experience + Education ================= */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch"
+        >
           {/* Experience Card */}
-          <div className="rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-6 sm:p-7 shadow-[0_18px_40px_rgba(0,0,0,0.45)] flex flex-col justify-between space-y-5 hover:border-[#C6DF6F]/40 transition-all duration-300">
+          <motion.div
+            variants={itemVariants}
+            className="rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-6 sm:p-7 shadow-[0_18px_40px_rgba(0,0,0,0.45)] flex flex-col justify-between space-y-5 hover:border-[#C6DF6F]/40 transition-colors duration-300"
+          >
             <div>
               <h4 className="text-xs font-semibold text-[#C6DF6F] tracking-wide mb-4">
                 Experience
               </h4>
 
-              <div className="space-y-4">
+              <motion.div variants={listContainerVariants} className="space-y-4">
                 {experiences.map((exp, idx) => (
-                  <div key={idx} className="group/item">
+                  <motion.div key={idx} variants={listItemVariants} className="group/item">
                     <div className="text-[11px] text-[#8E8E88] font-medium tabular-nums">
                       {exp.period}
                     </div>
@@ -203,22 +314,25 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                     <div className="text-xs text-[#9C9C97] mt-0.5">
                       {exp.company}
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Education Card */}
-          <div className="rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-6 sm:p-7 shadow-[0_18px_40px_rgba(0,0,0,0.45)] flex flex-col justify-between space-y-5 hover:border-[#C6DF6F]/40 transition-all duration-300">
+          <motion.div
+            variants={itemVariants}
+            className="rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-6 sm:p-7 shadow-[0_18px_40px_rgba(0,0,0,0.45)] flex flex-col justify-between space-y-5 hover:border-[#C6DF6F]/40 transition-colors duration-300"
+          >
             <div>
               <h4 className="text-xs font-semibold text-[#C6DF6F] tracking-wide mb-4">
                 Education
               </h4>
 
-              <div className="space-y-4">
+              <motion.div variants={listContainerVariants} className="space-y-4">
                 {educations.map((edu, idx) => (
-                  <div key={idx} className="group/item">
+                  <motion.div key={idx} variants={listItemVariants} className="group/item">
                     <div className="text-[11px] text-[#8E8E88] font-medium tabular-nums">
                       {edu.period}
                     </div>
@@ -228,27 +342,37 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                     <div className="text-xs text-[#9C9C97] mt-0.5">
                       {edu.institution}
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
+              </motion.div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* ================= ROW 3: Profiles + Work Together + Credentials ================= */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch"
+        >
           {/* Left: Profiles */}
-          <div className="md:col-span-12 lg:col-span-3 rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-5 sm:p-6 flex flex-col justify-between shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:border-[#C6DF6F]/40 transition-all duration-300 group">
-            <div className="p-3 rounded-2xl bg-[#151514] border border-white/[0.06] flex items-center justify-around gap-2 mb-6">
+          <motion.div
+            variants={itemVariants}
+            className="md:col-span-12 lg:col-span-3 rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-5 sm:p-6 flex flex-col justify-between shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:border-[#C6DF6F]/40 transition-colors duration-300 group"
+          >
+            <div className="p-3 rounded-2xl bg-[#151514] border border-white/[0.06] grid grid-cols-3 gap-2 place-items-center mb-6">
               {socialLinks.map((soc, sIdx) => {
                 const Icon = soc.icon;
+                const isPortfolio = soc.href === 'https://basith-design-nu.vercel.app/';
                 return (
                   <a
                     key={sIdx}
                     href={soc.href}
-                    onClick={soc.onClick}
-                    target={soc.href.startsWith('http') ? '_blank' : undefined}
-                    rel="noopener noreferrer"
+                    target={soc.href.startsWith('http') && !isPortfolio ? '_blank' : undefined}
+                    rel={soc.isExternalProfile ? 'me noopener noreferrer' : 'noopener noreferrer'}
+                    aria-label={soc.label}
                     className={`w-9 h-9 rounded-xl bg-[#252623] border border-white/[0.07] flex items-center justify-center text-[#C6C6C1] transition-all duration-200 hover:scale-105 ${soc.color}`}
                     title={soc.label}
                   >
@@ -270,12 +394,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
               <CircleArrow />
             </div>
-          </div>
+          </motion.div>
 
           {/* Center: Let's work together */}
-          <div
+          <motion.div
+            variants={itemVariants}
             onClick={onOpenContact}
-            className="md:col-span-12 lg:col-span-6 rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-6 sm:p-8 flex flex-col justify-between shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:border-[#C6DF6F]/45 transition-all duration-300 group cursor-pointer relative overflow-hidden"
+            className="md:col-span-12 lg:col-span-6 rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-6 sm:p-8 flex flex-col justify-between shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:border-[#C6DF6F]/45 transition-colors duration-300 group cursor-pointer relative overflow-hidden"
           >
             <div className="flex items-start justify-between">
               <HangingStar />
@@ -293,12 +418,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             <div className="flex items-center justify-end">
               <CircleArrow />
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: Credentials */}
-          <div
+          <motion.div
+            variants={itemVariants}
             onClick={() => setShowCredentialsModal(true)}
-            className="md:col-span-12 lg:col-span-3 rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-5 sm:p-6 flex flex-col justify-between shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:border-[#C6DF6F]/40 transition-all duration-300 group cursor-pointer"
+            className="md:col-span-12 lg:col-span-3 rounded-[24px] bg-[#1C1D1B] border border-white/[0.07] p-5 sm:p-6 flex flex-col justify-between shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:border-[#C6DF6F]/40 transition-colors duration-300 group cursor-pointer"
           >
             <div className="p-3 rounded-2xl bg-[#151514] border border-white/[0.06] flex items-center justify-center min-h-[75px] mb-6">
               <DesignerSignature />
@@ -316,8 +442,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
               <CircleArrow />
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* Credentials Modal */}
@@ -361,7 +487,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                   Core Toolset &amp; Competencies
                 </h4>
                 <p className="text-xs leading-relaxed text-[#9C9C97]">
-                  Adobe After Effects, Premiere Pro, Photoshop, DaVinci Resolve, Motion Design Systems, Cinematic Video Editing, Arabic Calligraphy Motion, Event Visuals, Sound Design.
+                  Entrepreneurship, Business Strategy, Graphic Design, UI Design, Web Development, Adobe After Effects, Premiere Pro, Photoshop, DaVinci Resolve, Motion Design Systems, Cinematic Video Editing, Brand Identities.
                 </p>
               </div>
 

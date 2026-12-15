@@ -10,15 +10,70 @@ import storeImg3 from './assets/images/regenerated_image_1787064427280.jpg';
 
 export const personalBio = {
   name: 'Abdul Basith MM',
+  shortName: 'Abdul Basith',
   brandName: 'Basith Frames',
-  title: 'Motion & Visual Designer',
+  title: 'Entrepreneur, Businessman & Creative Designer',
+  roles: [
+    'Entrepreneur',
+    'Businessman',
+    'Graphic Designer',
+    'Motion Graphics',
+    'Video Editor',
+    'UI Designer',
+    'Web Developer',
+  ],
   location: 'Malappuram, Kerala, India',
   email: 'basithmm08@gmail.com',
   phone: '+91 94966 60968',
   whatsappUrl: 'https://wa.me/919496660968?text=Hi%20Basith!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.',
-  bio1: 'Abdul Basith MM is a self-taught video editor and graphic designer with a strong focus on visual storytelling and digital media production. He specializes in creating theme visuals, posters, event edits, and promotional content, combining creativity with clear communication to produce designs that effectively convey a message.',
-  bio2: 'Based in Malappuram, Kerala, India, he is currently open to freelance opportunities within the design and media industry.'
+  bio1: 'Abdul Basith MM (also known as Abdul Basith and Basith) is an Indian entrepreneur, businessman, graphic designer, motion graphics artist, video editor, UI designer, and web developer. Founder of Basith Frames, he specializes in brand identities, visual storytelling, event edits, promotional media, and modern web experiences.',
+  bio2: 'Based in Malappuram, Kerala, India, he leads creative digital ventures and collaborates with global brands, founders, and creators.'
 };
+
+export const socialProfiles = [
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    handle: '@baz_ith_m2',
+    url: 'https://www.instagram.com/baz_ith_m2/',
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    handle: 'in/abdul-basith-mm',
+    url: 'https://www.linkedin.com/in/abdul-basith-mm/',
+  },
+  {
+    id: 'x',
+    label: 'X (Twitter)',
+    handle: '@njanbasith',
+    url: 'https://x.com/njanbasith',
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    handle: '@basithframes',
+    url: 'https://facebook.com/basithframes',
+  },
+  {
+    id: 'pinterest',
+    label: 'Pinterest',
+    handle: '@basithm2',
+    url: 'https://in.pinterest.com/basithm2/',
+  },
+  {
+    id: 'reddit',
+    label: 'Reddit',
+    handle: 'u/basithmm',
+    url: 'https://www.reddit.com/user/basithmm/',
+  },
+  {
+    id: 'portfolio',
+    label: 'Graphic Design Portfolio',
+    handle: 'basith-design-nu.vercel.app',
+    url: 'https://basith-design-nu.vercel.app/',
+  },
+];
 
 export const basithServices: ServiceItem[] = [
   {

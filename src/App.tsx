@@ -31,6 +31,41 @@ export default function App() {
     };
   }, []);
 
+  // Resolve canonical, OpenGraph, and JSON-LD URLs to the active production origin for crawlers
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const origin = window.location.origin;
+    const pageUrl = `${origin}${window.location.pathname}`;
+
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = pageUrl;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.content = content;
+    };
+
+    setMeta('meta[property="og:url"]', pageUrl);
+    setMeta('meta[property="og:image"]', `${origin}/og-image.jpg`);
+    setMeta('meta[name="twitter:image"]', `${origin}/og-image.jpg`);
+
+    const schemaEl = document.getElementById('person-schema');
+    if (schemaEl?.textContent) {
+      try {
+        const updated = schemaEl.textContent
+          .replace(/"url":\s*"\/"/g, `"url": "${pageUrl}"`)
+          .replace(/"url":\s*"\/abdul-basith-mm\.jpg"/g, `"url": "${origin}/abdul-basith-mm.jpg"`)
+          .replace(/"url":\s*"\/og-image\.jpg"/g, `"url": "${origin}/og-image.jpg"`)
+          .replace(/"image":\s*"\/og-image\.jpg"/g, `"image": "${origin}/og-image.jpg"`)
+          .replace(/"logo":\s*"\/favicon-512x512\.png"/g, `"logo": "${origin}/favicon-512x512.png"`)
+          .replace(/"@id":\s*"#(person|profilepage|website|organization)"/g, `"@id": "${pageUrl}#$1"`);
+        schemaEl.textContent = updated;
+      } catch {
+        // Keep static JSON-LD fallback if parsing fails
+      }
+    }
+  }, []);
+
   // Pause Lenis scrolling when modal is open to avoid background jitter
   useEffect(() => {
     const lenis = getLenis();
@@ -82,7 +117,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-[#151514] text-[#F5F5F3] flex flex-col justify-between overflow-x-hidden selection:bg-[#C6DF6F] selection:text-[#141513] scroll-smooth">
+    <div className="relative min-h-screen w-full bg-[#151514] text-[#F5F5F3] flex flex-col justify-between overflow-x-clip selection:bg-[#C6DF6F] selection:text-[#141513] scroll-smooth">
       {/* Top Animated Scroll Progress Bar (Lenis-tracked) */}
       <ScrollProgressBar />
 
@@ -103,24 +138,27 @@ export default function App() {
         onOpenAbout={handleOpenAbout}
       />
 
-      {/* Hero Section */}
-      <HeroSection onGetStarted={handleOpenStartProject} />
+      {/* Main Scroll-Snap Container */}
+      <main className="scroll-snap-main snap-y snap-proximity scroll-pt-16 w-full flex flex-col">
+        {/* Hero Section */}
+        <HeroSection onGetStarted={handleOpenStartProject} />
 
-      {/* Additional Detailed Sections Matching Hero Aesthetic */}
-      <AboutSection
-        onOpenContact={handleOpenStartProject}
-        onOpenWork={handleOpenWork}
-      />
+        {/* Additional Detailed Sections Matching Hero Aesthetic */}
+        <AboutSection
+          onOpenContact={handleOpenStartProject}
+          onOpenWork={handleOpenWork}
+        />
 
-      <ServicesSection onOpenContact={handleOpenStartProject} />
+        <ServicesSection onOpenContact={handleOpenStartProject} />
 
-      <WorkSection />
+        <WorkSection />
 
-      <TestimonialsSection />
+        <TestimonialsSection />
 
-      <InstagramSection />
+        <InstagramSection />
 
-      <ContactSection />
+        <ContactSection />
+      </main>
 
       {/* Floating Quick Action Widget for WhatsApp */}
       <div className="fixed bottom-6 right-6 z-40 flex items-center space-x-3">

@@ -2,6 +2,11 @@
 
 html.lenis, html.lenis body {
   height: auto;
+  overflow-x: clip;
+}
+
+html.lenis.lenis-scrolling {
+  scroll-snap-type: none;
 }
 
 .lenis.lenis-smooth {
@@ -22,6 +27,18 @@ html.lenis, html.lenis body {
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 64px;
+}
+
+.scroll-snap-main {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 64px;
+}
+
+.scroll-snap-section {
+  scroll-snap-align: start;
+  scroll-margin-top: 64px;
 }
 
 @layer base {
@@ -61,7 +78,7 @@ html {
     min-height: 100vh;
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 

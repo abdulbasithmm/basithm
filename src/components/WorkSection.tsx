@@ -58,7 +58,7 @@ export const WorkSection: React.FC<WorkSectionProps> = () => {
     <section
       id="work"
       data-no-custom-cursor="true"
-      className="relative z-10 w-full py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-hidden select-none"
+      className="scroll-snap-section snap-start scroll-mt-16 relative z-10 w-full py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-x-clip select-none"
     >
       {/* Subtle Warm Olive & Amber Background Glow */}
       <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[380px] bg-[#687A52]/12 blur-[140px] rounded-full pointer-events-none -z-10" />

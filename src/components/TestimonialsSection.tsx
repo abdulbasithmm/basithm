@@ -11,7 +11,7 @@ export const TestimonialsSection: React.FC = () => {
   return (
     <section
       id="testimonials"
-      className="relative z-10 w-full py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-hidden select-none"
+      className="scroll-snap-section snap-start scroll-mt-16 relative z-10 w-full py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto overflow-x-clip select-none"
     >
       {/* Subtle Warm Gold & Sage Ambient Glow */}
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[480px] h-[360px] bg-gradient-to-l from-[#5F8F8B]/12 via-[#C6DF6F]/8 to-transparent blur-[140px] rounded-full pointer-events-none -z-10" />

@@ -69,7 +69,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
     setMobileMenuOpen(false);
     const el = document.getElementById(id);
     if (el) {
-      smoothScrollTo(`#${id}`, { offset: -40, duration: 1.1 });
+      smoothScrollTo(`#${id}`, { offset: -64, duration: 1.1 });
     } else {
       fallbackModal();
     }

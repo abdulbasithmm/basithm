@@ -29,7 +29,10 @@ export const InstagramSection: React.FC = () => {
   const marqueeList = [...feedItems, ...feedItems];
 
   return (
-    <section className="relative z-10 w-full py-12 lg:py-16 overflow-hidden">
+    <section
+      id="social"
+      className="scroll-snap-section snap-start scroll-mt-16 relative z-10 w-full py-12 lg:py-16 overflow-x-clip"
+    >
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -51,7 +54,7 @@ export const InstagramSection: React.FC = () => {
         <a
           href="https://www.instagram.com/baz_ith_m2/"
           target="_blank"
-          rel="noopener noreferrer"
+          rel="me noopener noreferrer"
           className="btn-outline-pill px-5 py-2.5 text-xs font-medium flex items-center space-x-2 cursor-pointer group whitespace-nowrap shrink-0"
         >
           <span>Follow Instagram</span>

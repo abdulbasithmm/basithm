@@ -83,7 +83,7 @@ export const smoothScrollTo = (
 ) => {
   if (lenisInstance) {
     lenisInstance.scrollTo(target, {
-      offset: options?.offset ?? -30,
+      offset: options?.offset ?? -64,
       duration: options?.duration ?? 1.2,
       onComplete: options?.onComplete,
     });
