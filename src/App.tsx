@@ -9,13 +9,22 @@ import { WorkSection } from './components/WorkSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { InstagramSection } from './components/InstagramSection';
 import { ContactSection } from './components/ContactSection';
+import { ChatAiPage } from './components/chat/ChatAiPage';
 import { ModalState, StoreItem } from './types';
 import { MessageCircle } from 'lucide-react';
 import { personalBio } from './data';
 import { initLenis, destroyLenis, getLenis } from './utils/lenis';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 
+type AppRoute = 'portfolio' | 'chat';
+
+function getRouteFromLocation(): AppRoute {
+  if (typeof window === 'undefined') return 'portfolio';
+  return window.location.pathname === '/chat' ? 'chat' : 'portfolio';
+}
+
 export default function App() {
+  const [route, setRoute] = useState<AppRoute>(() => getRouteFromLocation());
   const [modalState, setModalState] = useState<ModalState>({
     isOpen: false,
     type: null,
@@ -23,16 +32,42 @@ export default function App() {
 
   const [cart, setCart] = useState<StoreItem[]>([]);
 
-  // Initialize Lenis kinetic smooth scrolling
+  // Sync browser back/forward navigation between / and /chat
   useEffect(() => {
-    initLenis();
-    return () => {
-      destroyLenis();
+    const handlePopState = () => {
+      setRoute(getRouteFromLocation());
     };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  const navigateTo = (nextRoute: AppRoute) => {
+    if (typeof window !== 'undefined') {
+      const targetPath = nextRoute === 'chat' ? '/chat' : '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({}, '', targetPath);
+      }
+      window.scrollTo(0, 0);
+    }
+    setModalState({ isOpen: false, type: null });
+    setRoute(nextRoute);
+  };
+
+  // Initialize Lenis smooth scrolling only on the main portfolio page
+  useEffect(() => {
+    if (route === 'portfolio') {
+      initLenis();
+      return () => {
+        destroyLenis();
+      };
+    }
+    destroyLenis();
+    return undefined;
+  }, [route]);
 
   // Pause Lenis scrolling when modal is open to avoid background jitter
   useEffect(() => {
+    if (route !== 'portfolio') return;
     const lenis = getLenis();
     if (lenis) {
       if (modalState.isOpen) {
@@ -41,7 +76,11 @@ export default function App() {
         lenis.start();
       }
     }
-  }, [modalState.isOpen]);
+  }, [modalState.isOpen, route]);
+
+  if (route === 'chat') {
+    return <ChatAiPage onBackToPortfolio={() => navigateTo('portfolio')} />;
+  }
 
   const handleOpenStartProject = () => {
     setModalState({ isOpen: true, type: 'project' });
@@ -101,6 +140,7 @@ export default function App() {
         onOpenStore={handleOpenStore}
         onOpenTestimonials={handleOpenTestimonials}
         onOpenAbout={handleOpenAbout}
+        onOpenChatAi={() => navigateTo('chat')}
       />
 
       {/* Main Scroll-Snap Container */}

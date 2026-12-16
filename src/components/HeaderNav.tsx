@@ -7,6 +7,7 @@ import {
   Briefcase,
   Users,
   ChevronRight,
+  Sparkles,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { smoothScrollTo } from '../utils/lenis';
@@ -18,6 +19,7 @@ interface HeaderNavProps {
   onOpenStore?: () => void;
   onOpenTestimonials: () => void;
   onOpenAbout: () => void;
+  onOpenChatAi: () => void;
   cartCount?: number;
 }
 
@@ -27,6 +29,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
   onOpenServices,
   onOpenTestimonials,
   onOpenAbout,
+  onOpenChatAi,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -127,6 +130,18 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                 </button>
               );
             })}
+
+            <a
+              href="/chat"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenChatAi();
+              }}
+              className="relative py-1 inline-flex items-center gap-1.5 text-[#F0DB73] hover:text-[#C6DF6F] transition-colors cursor-pointer whitespace-nowrap shrink-0 font-semibold"
+            >
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Chat AI</span>
+            </a>
           </nav>
 
           {/* Zone 3: Single Outlined Pill Action matching reference */}
@@ -197,6 +212,22 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                     </button>
                   );
                 })}
+
+                <a
+                  href="/chat"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMobileMenuOpen(false);
+                    onOpenChatAi();
+                  }}
+                  className="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[#F0DB73] hover:bg-white/[0.06] transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-3">
+                    <Sparkles className="w-4 h-4 text-[#C6DF6F]" aria-hidden="true" />
+                    <span>Chat AI</span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[#F0DB73]" />
+                </a>
               </div>
 
               <div className="mt-4 pt-4 border-t border-white/[0.08]">
