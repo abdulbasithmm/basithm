@@ -313,15 +313,62 @@ export const ChatAiPage: React.FC<ChatAiPageProps> = ({ onBackToPortfolio }) => 
         signal: controller.signal,
       });
 
-      if (!response.ok || !response.body) {
-        let errorText = 'Unable to connect to Xyon AI right now.';
+      if (!response.ok) {
+        let errorText = '';
         try {
-          const errJson = await response.json();
-          if (errJson?.error) errorText = errJson.error;
+          const contentType = response.headers.get('content-type') || '';
+          if (contentType.includes('application/json')) {
+            const errJson = await response.json();
+            if (errJson?.error) errorText = String(errJson.error);
+          } else {
+            const rawText = (await response.text()).trim();
+            if (rawText && !rawText.startsWith('<')) {
+              errorText = rawText.slice(0, 240);
+            }
+          }
         } catch {
-          // ignore JSON parse failure
+          // ignore parse failure
+        }
+
+        if (!errorText) {
+          if (response.status === 404) {
+            errorText =
+              'Chat API route (/api/chat) was not found. If deployed on Vercel, redeploy with the new api/ folder and set GEMINI_API_KEY in Environment Variables.';
+          } else {
+            errorText = `Unable to connect to Xyon AI (HTTP ${response.status}). Please try again.`;
+          }
         }
         throw new Error(errorText);
+      }
+
+      if (!response.body) {
+        const fallbackText = await response.text();
+        const dataLines = fallbackText
+          .replace(/\r\n/g, '\n')
+          .split('\n')
+          .filter((l) => l.startsWith('data: '));
+        let parsedAccumulated = '';
+        for (const line of dataLines) {
+          try {
+            const parsed = JSON.parse(line.slice(6));
+            if (parsed.type === 'delta' && typeof parsed.text === 'string') {
+              parsedAccumulated += parsed.text;
+            } else if (parsed.type === 'error') {
+              throw new Error(parsed.message || 'AI response interrupted.');
+            }
+          } catch (e) {
+            if (e instanceof Error && !e.message.includes('JSON')) throw e;
+          }
+        }
+        if (!parsedAccumulated.trim()) {
+          throw new Error('Empty response received from Xyon AI. Please try again.');
+        }
+        updateConversationMessages(convId, titleIfNew, (msgs) =>
+          msgs.map((m) =>
+            m.id === assistantMsgId ? { ...m, content: parsedAccumulated } : m
+          )
+        );
+        return;
       }
 
       const reader = response.body.getReader();
