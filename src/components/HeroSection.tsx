@@ -116,20 +116,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
           transition={{ duration: shouldReduceMotion ? 0.2 : 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6 space-y-5 text-left z-10"
         >
-          {/* Role Line */}
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-semibold text-[#C6DF6F] tracking-wide">
-            {identity.roles.map((role, index) => (
-              <React.Fragment key={role}>
-                {index > 0 && (
-                  <span className="text-white/30" aria-hidden="true">
-                    ·
-                  </span>
-                )}
-                <span>{role}</span>
-              </React.Fragment>
-            ))}
-          </div>
-
           {/* Primary Name Heading */}
           <h1
             className="font-heading font-extrabold text-[#F5F5F3] tracking-tight leading-[1.05]"
@@ -194,11 +180,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
                   className="overflow-hidden"
                 >
                   <div className="mt-3 rounded-2xl bg-[#1C1D1B] border border-white/[0.08] p-4 sm:p-5 space-y-4">
-                    <p className="text-xs leading-relaxed text-[#9C9C97]">
-                      {hero.moreDetailsSummary}
-                    </p>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 pt-3 border-t border-white/[0.07] text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 text-xs">
                       {hero.quickFacts.map((fact) => (
                         <div key={fact.id}>
                           <span className="text-[#8E8E88] block mb-0.5">{fact.label}</span>
@@ -208,12 +190,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
                                 ? 'font-extrabold text-[#F5F5F3]'
                                 : fact.highlight === 'accent'
                                   ? 'font-semibold text-[#F0DB73]'
-                                  : 'font-semibold text-[#E6E6E2]'
+                                  : 'font-semibold text-[#E6E6E2] leading-relaxed'
                             }
                           >
                             {fact.id === 'location' ? (
-                              <span className="inline-flex items-center gap-1">
-                                <MapPin className="w-3 h-3 text-[#C6DF6F] shrink-0" />
+                              <span className="inline-flex items-start gap-1">
+                                <MapPin className="w-3 h-3 text-[#C6DF6F] shrink-0 mt-0.5" />
                                 <span>{fact.value}</span>
                               </span>
                             ) : (
@@ -351,9 +333,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted }) => {
                 className="w-full h-full object-cover object-center contrast-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#151514]/85 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-[#F5F5F3]/95">
+              <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-0.5 text-xs text-[#F5F5F3]/95">
                 <span className="font-extrabold tracking-tight">{identity.fullName}</span>
-                <span className="text-[#C6DF6F] font-semibold">{identity.location}</span>
+                <span className="text-[#C6DF6F] font-semibold text-[11px] leading-snug">{identity.location}</span>
               </div>
             </div>
 

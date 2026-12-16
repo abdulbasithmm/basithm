@@ -18,7 +18,7 @@ export const aboutContent: AboutContentConfig = {
     brandName: 'Basith Frames',
     title: 'Entrepreneur, Businessman & Graphic Designer',
     roles: ['Entrepreneur', 'Businessman', 'Graphic Designer'],
-    location: 'Kerala, India',
+    location: 'Kondotty, Malappuram, Kerala, India',
     website: 'https://basith-mm.vercel.app/',
     email: 'basithmm08@gmail.com',
     phone: '+91 94966 60968',
@@ -26,17 +26,17 @@ export const aboutContent: AboutContentConfig = {
     whatsappUrl:
       'https://wa.me/919496660968?text=Hi%20Basith!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.',
     portraitAlt:
-      'Abdul Basith MM — Entrepreneur, Businessman and Graphic Designer from Kerala, India',
+      'Abdul Basith MM — Entrepreneur, Businessman and Graphic Designer from Kondotty, Malappuram, Kerala, India',
   },
 
   hero: {
     introLead: 'Abdul Basith MM is an',
     introRolesHighlight: 'entrepreneur, businessman, and graphic designer',
-    introLocationHighlight: 'Kerala, India',
+    introLocationHighlight: 'Kondotty, Malappuram, Kerala, India',
     introInterestsHighlight:
       'business, creative design, technology, and digital innovation',
     moreDetailsSummary:
-      'Known as Basith MM and Abdul Basith, he builds visual identities, creative campaigns, and modern digital experiences through Basith Frames and independent ventures.',
+      'Founder of xyonify and Shopcart. Combining entrepreneurship, AI & digital innovation, graphic design, creative direction, motion & video, and web development.',
     quickFacts: [
       {
         id: 'full-name',
@@ -45,33 +45,22 @@ export const aboutContent: AboutContentConfig = {
         highlight: 'primary',
       },
       {
-        id: 'aka',
-        label: 'Also Known As',
-        value: 'Basith MM · Abdul Basith · Basith',
+        id: 'venture',
+        label: 'Venture',
+        value: 'Founder: xyonify | Shopcart',
         highlight: 'accent',
       },
       {
-        id: 'identity',
-        label: 'Professional Identity',
-        value: 'Entrepreneur, Businessman, Graphic Designer',
+        id: 'disciplines',
+        label: 'Disciplines',
+        value:
+          'Entrepreneurship · AI & Digital Innovation · Graphic Design · Creative Direction · Motion & Video · Web Development',
         highlight: 'default',
       },
       {
         id: 'location',
         label: 'Location',
-        value: 'Kerala, India',
-        highlight: 'default',
-      },
-      {
-        id: 'focus-areas',
-        label: 'Focus Areas',
-        value: 'Business · Creative Design · Technology · Digital Innovation',
-        highlight: 'default',
-      },
-      {
-        id: 'studio',
-        label: 'Creative Brand',
-        value: 'Basith Frames',
+        value: 'Kondotty, Malappuram, Kerala, India',
         highlight: 'default',
       },
     ],
@@ -96,21 +85,22 @@ export const aboutContent: AboutContentConfig = {
         highlight: 'primary',
       },
       {
-        id: 'also-known-as',
-        label: 'Also Known As',
-        value: 'Basith MM',
+        id: 'venture',
+        label: 'Venture',
+        value: 'Founder: xyonify | Shopcart',
         highlight: 'accent',
+      },
+      {
+        id: 'disciplines',
+        label: 'Disciplines',
+        value:
+          'Entrepreneurship · AI & Digital Innovation · Graphic Design · Creative Direction · Motion & Video · Web Development',
+        highlight: 'default',
       },
       {
         id: 'location',
         label: 'Location',
-        value: 'Kerala, India',
-        highlight: 'default',
-      },
-      {
-        id: 'professional-identity',
-        label: 'Professional Identity',
-        value: 'Entrepreneur, Businessman, Graphic Designer',
+        value: 'Kondotty, Malappuram, Kerala, India',
         highlight: 'default',
       },
     ],

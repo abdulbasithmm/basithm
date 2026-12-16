@@ -109,8 +109,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   const experiences = [
     {
       period: '2024 – PRESENT',
-      role: 'Entrepreneur, Businessman & Creative Director',
-      company: 'Basith Frames / Independent',
+      role: 'Founder & Creative Director',
+      company: 'xyonify · Shopcart · Basith Frames',
     },
     {
       period: '2025 – 2026',
@@ -258,11 +258,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 <strong className="font-semibold text-[#E6E6E2]">
                   entrepreneur and graphic designer
                 </strong>{' '}
-                from <strong className="font-semibold text-[#F0DB73]">Kerala, India</strong>, interested in{' '}
+                from <strong className="font-semibold text-[#F0DB73]">{personalBio.location}</strong>, founder of{' '}
+                <strong className="font-semibold text-[#F5F5F3]">xyonify</strong> and{' '}
+                <strong className="font-semibold text-[#F5F5F3]">Shopcart</strong>, focused on{' '}
                 <strong className="font-semibold text-[#C6C6C1]">
-                  business, creative design, technology, and digital innovation
+                  entrepreneurship, AI &amp; digital innovation, graphic design, creative direction, motion &amp; video, and web development
                 </strong>
-                . Also known as Abdul Basith and Basith MM, he focuses on visual craft and modern digital projects.
+                .
               </motion.p>
             </motion.div>
 
@@ -481,27 +483,38 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             <div className="space-y-4 text-sm text-[#C6C6C1]">
               <div>
                 <h4 className="text-xs font-semibold text-[#C6DF6F] mb-1">
-                  Full Name &amp; Title
+                  Full Name
                 </h4>
                 <p className="text-[#F5F5F3] font-semibold">
-                  {personalBio.name} — {personalBio.title}
+                  {personalBio.name}
                 </p>
               </div>
 
               <div>
                 <h4 className="text-xs font-semibold text-[#C6DF6F] mb-1">
-                  Core Toolset &amp; Competencies
+                  Venture
+                </h4>
+                <p className="text-[#F0DB73] font-semibold">
+                  Founder: xyonify | Shopcart
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-semibold text-[#C6DF6F] mb-1">
+                  Disciplines
                 </h4>
                 <p className="text-xs leading-relaxed text-[#9C9C97]">
-                  Entrepreneurship, Business Strategy, Graphic Design, UI Design, Web Development, Adobe After Effects, Premiere Pro, Photoshop, DaVinci Resolve, Motion Design Systems, Cinematic Video Editing, Brand Identities.
+                  Entrepreneurship · AI &amp; Digital Innovation · Graphic Design · Creative Direction · Motion &amp; Video · Web Development
                 </p>
               </div>
 
               <div>
                 <h4 className="text-xs font-semibold text-[#C6DF6F] mb-1">
-                  Verified Contact
+                  Location &amp; Verified Contact
                 </h4>
                 <p className="text-xs text-[#9C9C97]">
+                  Location: <span className="text-[#F5F5F3]">{personalBio.location}</span>
+                  <br />
                   Email: <span className="text-[#F5F5F3]">{personalBio.email}</span>
                   <br />
                   Phone / WhatsApp: <span className="text-[#F5F5F3]">{personalBio.phone}</span>

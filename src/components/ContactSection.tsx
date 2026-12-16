@@ -433,7 +433,7 @@ export const ContactSection: React.FC = () => {
               <div className="font-heading font-bold text-[#F5F5F3] text-sm">Studio</div>
               <ul className="space-y-2.5 text-[#8E8E88]">
                 <li>{personalBio.brandName}</li>
-                <li>Kerala, India</li>
+                <li>{personalBio.location}</li>
                 <li>{personalBio.phone}</li>
               </ul>
             </div>
