@@ -1,4 +1,5 @@
 import { WorkProject, ClientStory, StoreItem, ServiceItem } from './types';
+import { aboutContent } from './data/aboutData';
 import projImg1 from './assets/images/regenerated_image_1787064430748.jpg';
 import projImg2 from './assets/images/regenerated_image_1787064432160.jpg';
 import projImg3 from './assets/images/regenerated_image_1787064416778.jpg';
@@ -8,45 +9,31 @@ import storeImg1 from './assets/images/regenerated_image_1787064418336.jpg';
 import storeImg2 from './assets/images/regenerated_image_1787064422197.jpg';
 import storeImg3 from './assets/images/regenerated_image_1787064427280.jpg';
 
+export { aboutContent };
+
 export const personalBio = {
-  name: 'Abdul Basith MM',
-  shortName: 'Abdul Basith',
-  brandName: 'Basith Frames',
-  title: 'Entrepreneur, Businessman & Graphic Designer',
-  roles: [
-    'Entrepreneur',
-    'Businessman',
-    'Graphic Designer',
-  ],
-  location: 'Kerala, India',
-  website: 'https://basith-mm.vercel.app/',
-  email: 'basithmm08@gmail.com',
-  phone: '+91 94966 60968',
-  whatsappUrl: 'https://wa.me/919496660968?text=Hi%20Basith!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.',
-  bio1: 'Abdul Basith MM is an entrepreneur and graphic designer from Kerala, India, interested in business, creative design, technology, and digital innovation.',
-  bio2: 'Known as Abdul Basith and Basith MM, he focuses on graphic design, branding, visual storytelling, and digital projects.'
+  name: aboutContent.identity.fullName,
+  shortName: aboutContent.identity.shortName,
+  brandName: aboutContent.identity.brandName,
+  title: aboutContent.identity.title,
+  roles: aboutContent.identity.roles,
+  location: aboutContent.identity.location,
+  website: aboutContent.identity.website,
+  email: aboutContent.identity.email,
+  phone: aboutContent.identity.phone,
+  whatsappUrl: aboutContent.identity.whatsappUrl,
+  bio1: `${aboutContent.hero.introLead} ${aboutContent.hero.introRolesHighlight} from ${aboutContent.hero.introLocationHighlight}, interested in ${aboutContent.hero.introInterestsHighlight}.`,
+  bio2: aboutContent.hero.moreDetailsSummary,
 };
 
-export const socialProfiles = [
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    handle: 'in/abdul-basith-mm',
-    url: 'https://www.linkedin.com/in/abdul-basith-mm/',
-  },
-  {
-    id: 'instagram',
-    label: 'Instagram',
-    handle: '@baz_ith_m2',
-    url: 'https://www.instagram.com/baz_ith_m2/',
-  },
-  {
-    id: 'x',
-    label: 'X (Twitter)',
-    handle: '@njanbasith',
-    url: 'https://x.com/njanbasith',
-  },
-];
+export const socialProfiles = aboutContent.socialLinks
+  .filter((link) => link.isVerifiedIdentity)
+  .map((link) => ({
+    id: link.id,
+    label: link.label,
+    handle: link.handle,
+    url: link.url,
+  }));
 
 export const basithServices: ServiceItem[] = [
   {
