@@ -1,8 +1,9 @@
 import 'dotenv/config';
 import express from 'express';
+import http from 'http';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { createServer as createViteServer } from 'vite';
+import { createServer as createViteServer, type Plugin } from 'vite';
 import {
   streamXyonAiChat,
   resetConversationSession,
@@ -127,9 +128,35 @@ async function startServer() {
     }
   });
 
+  const httpServer = http.createServer(app);
+
   if (!isProd) {
+    const hmrDisabled = process.env.DISABLE_HMR === 'true';
+
+    // Vite 6 in middlewareMode still injects /@vite/client which tries to open a
+    // WebSocket on port 24678 even when hmr: false. When HMR is disabled, skip
+    // calling transport.connect so no failing WebSocket or unhandled rejection occurs.
+    const disableHmrClientPlugin: Plugin = {
+      name: 'disable-vite-hmr-client-connect',
+      enforce: 'post',
+      transform(code, id) {
+        if (id.includes('/vite/dist/client/client.mjs')) {
+          return code.replace(
+            'transport.connect(createHMRHandler(handleMessage));',
+            '/* HMR WebSocket disabled */'
+          );
+        }
+        return null;
+      },
+    };
+
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: hmrDisabled ? false : { server: httpServer },
+        ...(hmrDisabled ? { ws: false } : {}),
+      },
+      ...(hmrDisabled ? { plugins: [disableHmrClientPlugin] } : {}),
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -141,7 +168,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on http://0.0.0.0:${PORT}`);
   });
 }
